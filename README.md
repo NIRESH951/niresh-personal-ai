@@ -52,13 +52,13 @@ The website contains ten project case studies. Each card separates the problem, 
 | **SkillPath AI** | Adaptive career guidance with six deterministic browser-side specialist agents and an optional server-side Claude Mentor | [GitHub](https://github.com/NIRESH951/skillpath) · [Live demo](https://skillpath-mauve.vercel.app/#/profile) |
 | **EduPredict** | Academic mark prediction, risk classification, recommendations and PDF reports | [GitHub](https://github.com/NIRESH951/edupredict) |
 | **SmartStudy** | Full-stack study planner, weak-topic detection, SM-2 revision, exam readiness and analytics | [GitHub](https://github.com/NIRESH951/smartstudy) |
-| **RoadIQ — Road Damage Detection** | 3D road-intelligence demo, repair prioritization and inspection coverage | [GitHub](https://github.com/NIRESH951/roadiq) |
+| **RoadIQ — Road Damage Detection** | 3D road-intelligence demo, repair prioritization and inspection coverage | [GitHub](https://github.com/NIRESH951/roadiq) · [Live demo](https://roadiq-code.vercel.app/) |
 | **ATLAS — RAG Document Assistant** | Groq chat, document RAG, ChromaDB, live search, voice and image understanding | [GitHub](https://github.com/NIRESH951/ATLAS-AI-Live-Lookup) |
 | **Weather & News Briefing Agent** | Open-Meteo, RSS, Python summarization and scheduled email workflow | [GitHub](https://github.com/NIRESH951/weatheragent) |
 | **ChromaDB Smart Metadata Search** | Sentence-transformer semantic retrieval and metadata-only updates | [GitHub](https://github.com/NIRESH951/chromadb-smart-metadata-search) |
 | **NIRESH Personal AI** | Public portfolio with optional TF-IDF knowledge retrieval assistant | This repository |
 | **ScamShield** | Trust-and-safety hackathon prototype | KAHE Hackspora 2.0 — Round 1 runner-up; no public source link supplied |
-| **IntelliPDF** | NLP PDF study summarization | Academic project; no public source link supplied |
+| **IntelliPDF** | NLP PDF study summarization | [Live demo](https://intellipdf-three.vercel.app/) · academic project source not linked |
 
 ### Project screenshots
 
@@ -93,6 +93,8 @@ The website contains ten project case studies. Each card separates the problem, 
 The application includes a Resume page with a downloadable, two-page ATS-friendly PDF:
 
 - [Download Niresh B. resume](assets/Niresh_B_Resume.pdf)
+- LinkedIn: [linkedin.com/in/niresh-b-2a5998394](https://www.linkedin.com/in/niresh-b-2a5998394)
+- GitHub profile: [github.com/NIRESH951](https://github.com/NIRESH951)
 - The PDF is also linked from the Contact page and Home hero.
 - LinkedIn is omitted until the owner supplies the correct public profile URL.
 

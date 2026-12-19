@@ -218,6 +218,11 @@ class TestPublicPortfolio(unittest.TestCase):
         self.assertIn('assets" / "profile.webp', source)
         self.assertIn("if model is None:", source)
         self.assertNotIn('active_view = "AI Chat"', source)
+        self.assertIn('RESUME_PATH = ROOT / "assets" / "Niresh_B_Resume.pdf"', source)
+        self.assertIn('active_view == "Resume"', source)
+        self.assertIn("st.download_button(", source)
+        self.assertIn("ordered_projects = sorted(", source)
+        self.assertIn("Full case study: architecture, contribution and verification", source)
 
     def test_public_portfolio_content_is_structured(self) -> None:
         profile_path = PROJECT_ROOT / "data" / "public_profile.json"
@@ -226,15 +231,31 @@ class TestPublicPortfolio(unittest.TestCase):
 
         self.assertIn("profile", profile)
         self.assertIn("education", profile)
-        self.assertGreaterEqual(len(profile.get("projects", [])), 5)
+        self.assertGreaterEqual(len(profile.get("projects", [])), 10)
         self.assertGreaterEqual(len(profile.get("skill_groups", [])), 3)
         self.assertGreaterEqual(len(profile.get("experience", [])), 1)
         self.assertGreaterEqual(len(profile.get("certifications", [])), 1)
         self.assertGreaterEqual(len(profile.get("achievements", [])), 3)
 
         project_names = {p.get("name") for p in profile["projects"]}
-        self.assertIn("SkillPath AI", project_names)
-        self.assertIn("Weather & News Briefing Agent", project_names)
+        for expected in [
+            "SkillPath AI", "EduPredict", "SmartStudy",
+            "RoadIQ — Road Damage Detection", "ATLAS — RAG Document Assistant",
+            "Weather & News Briefing Agent", "ChromaDB Smart Metadata Search"
+        ]:
+            self.assertIn(expected, project_names)
+
+        for project in profile["projects"]:
+            self.assertIn("case_study", project, project.get("name"))
+            case = project["case_study"]
+            for required in ["problem", "approach", "architecture", "project_work", "verification"]:
+                self.assertIn(required, case, project.get("name"))
+            for shot in case.get("screenshots", []):
+                image_path = PROJECT_ROOT / shot["path"]
+                self.assertTrue(image_path.is_file(), f"Missing screenshot: {image_path}")
+
+        self.assertTrue(profile.get("links", {}).get("resume_pdf"))
+        self.assertTrue((PROJECT_ROOT / "assets" / "Niresh_B_Resume.pdf").is_file())
 
         # Do not publish government-ID, bank-account, or third-party phone values.
         forbidden_keys = {"aadhaar", "aadhaar_number", "bank_account", "bank_account_number", "friend_phone"}

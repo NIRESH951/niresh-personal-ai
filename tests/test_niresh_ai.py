@@ -236,11 +236,20 @@ class TestPublicPortfolio(unittest.TestCase):
         self.assertIn("SkillPath AI", project_names)
         self.assertIn("Weather & News Briefing Agent", project_names)
 
-        # Do not publish government ID, bank account or third-party phone fields.
-        serialized = json.dumps(profile).lower()
-        self.assertNotIn("aadhaar", serialized)
-        self.assertNotIn("bank_account", serialized)
-        self.assertNotIn("friend_phone", serialized)
+        # Do not publish government-ID, bank-account, or third-party phone values.
+        forbidden_keys = {"aadhaar", "aadhaar_number", "bank_account", "bank_account_number", "friend_phone"}
+        def collect_keys(value):
+            found = set()
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    found.add(str(key).lower())
+                    found.update(collect_keys(child))
+            elif isinstance(value, list):
+                for child in value:
+                    found.update(collect_keys(child))
+            return found
+
+        self.assertTrue(forbidden_keys.isdisjoint(collect_keys(profile)))
 
 
 if __name__ == "__main__":

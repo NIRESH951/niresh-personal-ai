@@ -1,0 +1,81 @@
+{
+  "profile": {
+    "name": "Niresh",
+    "status": "B.E. CSE (AIML) Student",
+    "degree": "B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
+    "institution": "Kathir College of Engineering",
+    "introduction": "Niresh is a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Kathir College of Engineering, Coimbatore. He is interested in AI engineering and machine learning.",
+    "skills": [
+      "Python",
+      "C (basic)",
+      "Java",
+      "Object-Oriented Programming",
+      "Streamlit",
+      "RAG",
+      "Ollama",
+      "ChromaDB"
+    ],
+    "career_interests": [
+      "AI Engineer",
+      "Machine Learning Engineer"
+    ]
+  },
+  "education": {
+    "degree": "B.E. CSE (AIML)",
+    "degree_description": "B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning) student at Kathir College of Engineering, Coimbatore.",
+    "institution": "Kathir College of Engineering",
+    "institution_location": "Coimbatore, Tamil Nadu",
+    "school": {
+      "board": "State Board",
+      "10th_percentage": 94,
+      "12th_percentage": 81
+    },
+    "semester_gpa": {
+      "1": 7.89,
+      "2": 7.56,
+      "3": 8.6,
+      "4": 7.89
+    },
+    "reported_cgpa": 8.02
+  },
+  "contact": {
+    "email": "nireshb19@gmail.com",
+    "location": "Pethanaickenpalayam, Salem District, Tamil Nadu"
+  },
+  "family": [
+    {
+      "relationship": "Father",
+      "name": "Balakrishnan N."
+    },
+    {
+      "relationship": "Mother",
+      "name": "Lakshmi B."
+    }
+  ],
+  "friends": [
+    {
+      "name": "Siva",
+      "city": "Tiruppur"
+    },
+    {
+      "name": "Kavin"
+    }
+  ],
+  "public_data_notes": {
+    "included": [
+      "Name",
+      "Education",
+      "Public email",
+      "General location",
+      "Family display names",
+      "Friend display names and city where provided"
+    ],
+    "omitted": [
+      "Aadhaar number",
+      "Bank account number",
+      "Personal mobile numbers",
+      "Postal code",
+      "Friends' phone numbers"
+    ]
+  }
+}

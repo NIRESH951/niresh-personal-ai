@@ -239,9 +239,16 @@ class TestPublicPortfolio(unittest.TestCase):
 
         project_names = {p.get("name") for p in profile["projects"]}
         for expected in [
-            "SkillPath AI", "EduPredict", "SmartStudy",
-            "RoadIQ — Road Damage Detection", "ATLAS — RAG Document Assistant",
-            "Weather & News Briefing Agent", "ChromaDB Smart Metadata Search"
+            "SkillPath AI",
+            "Weather & News Briefing Agent",
+            "ScamShield",
+            "RoadIQ — Road Damage Detection",
+            "IntelliPDF",
+            "ATLAS — RAG Document Assistant",
+            "SmartStudy",
+            "NIRESH Personal AI",
+            "EduPredict",
+            "ChromaDB Smart Metadata Search",
         ]:
             self.assertIn(expected, project_names)
 

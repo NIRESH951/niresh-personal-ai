@@ -42,3 +42,8 @@ Thumbs.db
 # Private evaluation data and reports
 dataset/eval_questions.jsonl
 models/evaluation_report.json
+
+# Private local profile and personal portrait (never commit)
+dataset/local_profile.json
+assets/profile.webp
+assets/profile_avatar.webp

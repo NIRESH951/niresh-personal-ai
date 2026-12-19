@@ -21,7 +21,7 @@ The Streamlit application includes these portfolio areas:
 - **Contact:** owner-provided professional contact information and GitHub links.
 - **AI Assistant / AI Lab:** optional local TF-IDF retrieval demonstration and architecture details.
 
-The portfolio content is maintained in `data/public_profile.json`. The profile portrait and sidebar avatar are in `assets/`. Updating the JSON changes the portfolio without retraining the retrieval model.
+The portfolio content is maintained in `data/public_profile.json`. The interface uses Streamlit 1.49 or newer for the current `width="stretch"` component API. The profile portrait and sidebar avatar are in `assets/`. Updating the JSON changes the portfolio without retraining the retrieval model.
 
 ## AI assistant overview
 
@@ -41,6 +41,20 @@ The interface uses a midnight-navy and violet visual system, a persistent portfo
 - Integrating a local retrieval backend with a Streamlit application.
 - Evaluating retrieval behaviour with held-out question phrasings and regression tests.
 - Designing a usable AI-assistant interface with privacy-aware defaults.
+
+## Featured work
+
+| Project | Area | Status | Repository / Demo |
+|---|---|---|---|
+| SkillPath AI | Multi-agent career guidance | Deployed | [GitHub](https://github.com/NIRESH951/skillpath) · [Live demo](https://skillpath-mauve.vercel.app/#/profile) |
+| Weather & News Briefing Agent | Automation and data integration | Public repository | [GitHub](https://github.com/NIRESH951/weatheragent) |
+| ScamShield | Trust and safety | Hackathon prototype; Round 1 runner-up | Described in the Projects section |
+| RoadIQ — Road Damage Detection | Computer vision | Hackathon prototype | Described in the Projects section |
+| IntelliPDF | NLP and document summarization | Academic project | Described in the Projects section |
+| ATLAS — RAG Document Assistant | Retrieval-augmented generation | Prototype | Described in the Projects section |
+| SmartStudy | Learning technology | Academic software project | Described in the Projects section |
+
+Descriptions and technology stacks are drawn from the information available in the project profile. Items without a public repository link are not presented as independently downloadable source code.
 
 ## Architecture
 

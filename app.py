@@ -417,6 +417,75 @@ footer {{
     color: #F5F3FF !important;
     border-radius: 12px !important;
 }}
+
+/* Professional portfolio motion: restrained, fast and accessible */
+@keyframes portfolioEnter {{
+    from {{ opacity: 0; transform: translateY(14px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
+}}
+
+@keyframes portfolioGlow {{
+    0%, 100% {{ box-shadow: 0 0 0 rgba(184, 138, 255, 0); }}
+    50% {{ box-shadow: 0 0 28px rgba(113, 54, 202, 0.16); }}
+}}
+
+.block-container {{
+    animation: portfolioEnter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}}
+
+[data-testid="stVerticalBlockBorderWrapper"] {{
+    border-color: rgba(128, 111, 170, 0.27) !important;
+    background: linear-gradient(145deg, rgba(25, 25, 48, 0.92), rgba(14, 17, 34, 0.88));
+    border-radius: 18px !important;
+    transition: transform 190ms ease, border-color 190ms ease, box-shadow 190ms ease;
+}}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {{
+    transform: translateY(-3px);
+    border-color: rgba(184, 138, 255, 0.62) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+}}
+
+.stButton > button {{
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}}
+
+.stButton > button:hover {{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(113, 54, 202, 0.2);
+}}
+
+[data-testid="stImage"] img {{
+    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}}
+
+[data-testid="stImage"] img:hover {{
+    transform: translateY(-3px) scale(1.015);
+    filter: saturate(1.04);
+}}
+
+.stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
+    letter-spacing: -0.025em;
+}}
+
+a {{
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}}
+
+:focus-visible {{
+    outline: 2px solid #B88AFF !important;
+    outline-offset: 3px !important;
+}}
+
+@media (prefers-reduced-motion: reduce) {{
+    *, *::before, *::after {{
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }}
+}}
 </style>
 """,
         unsafe_allow_html=True,
@@ -464,8 +533,7 @@ if MODEL_PATH.is_file() and DATA_PATH.is_file():
         model = None
         records = []
 else:
-    dataset_warnings.append("Local AI model or private Q&A dataset is not installed.")
-    st.stop()
+    dataset_warnings.append("Local AI model or private Q&A dataset is not installed. Portfolio sections remain available; AI Assistant requires the local model files.")
 
 record_map: dict[str, dict[str, Any]] = {str(r["id"]): r for r in records}
 
@@ -543,7 +611,7 @@ def start_new_chat() -> None:
     current = get_active_conversation()
     # Reuse current empty conversation instead of creating empty duplicates.
     if not current["messages"]:
-        st.session_state.active_view = "AI Chat"
+        st.session_state.active_view = "AI Assistant"
         st.session_state.quick_filter = None
         return
 
@@ -553,7 +621,7 @@ def start_new_chat() -> None:
         0, {"id": new_id, "title": "New Conversation", "messages": []}
     )
     st.session_state.active_conv_id = new_id
-    st.session_state.active_view = "AI Chat"
+    st.session_state.active_view = "AI Assistant"
     st.session_state.quick_filter = None
 
 
@@ -586,7 +654,7 @@ def submit_question(question_text: str) -> None:
         "source": result.get("source"),
         "match_type": result.get("match_type", "tfidf_retrieval"),
     })
-    st.session_state.active_view = "AI Chat"
+    st.session_state.active_view = "AI Assistant"
 
 
 init_session_state()
@@ -645,7 +713,7 @@ with st.sidebar:
             width="stretch",
         ):
             st.session_state.active_conv_id = conv["id"]
-            st.session_state.active_view = "AI Chat"
+            st.session_state.active_view = "AI Assistant"
             st.rerun()
 
     st.markdown('<div class="sidebar-section-label">Portfolio Navigation</div>', unsafe_allow_html=True)
@@ -917,7 +985,7 @@ elif st.session_state.active_view == "About":
         st.write(profile_status)
         st.write(profile_degree)
         st.write(f"{profile_institution} · {profile_location}")
-        st.caption("Profile details are sourced from the public portfolio profile. Portfolio profile photo.")
+        st.caption("Computer Science & Engineering student focused on practical AI, NLP and software projects.")
 
     st.divider()
     c1, c2, c3, c4 = st.columns(4)
@@ -991,7 +1059,7 @@ elif st.session_state.active_view == "Skills":
             if group.get("description"):
                 st.caption(group["description"])
     else:
-        st.info("Add skill_groups to data/public_profile.json.")
+        st.write(" · ".join(str(skill) for skill in skills_data) if skills_data else "Skills will appear here when added to the public profile.")
 
 # ---------------------------------------------------------------------------
 # VIEW 5: EXPERIENCE
@@ -1247,12 +1315,14 @@ elif st.session_state.active_view == "AI Lab":
     with m1:
         st.metric("Dataset Records", str(len(records)))
     with m2:
-        st.metric("Question Examples", str(metadata.get("question_examples", model.get("training_questions", "N/A"))))
+        model_questions = model.get("training_questions", "N/A") if isinstance(model, dict) else "N/A"
+        st.metric("Question Examples", str(metadata.get("question_examples", model_questions)))
     with m3:
         heldout = metadata.get("heldout_question_accuracy")
         st.metric("Held-out Phrasing", f"{heldout * 100:.1f}%" if isinstance(heldout, (int, float)) else "N/A")
     with m4:
-        st.metric("Threshold", f"{model.get('threshold', DEFAULT_THRESHOLD):.2f}")
+        threshold_value = model.get("threshold", DEFAULT_THRESHOLD) if isinstance(model, dict) else None
+        st.metric("Threshold", f"{threshold_value:.2f}" if isinstance(threshold_value, (int, float)) else "Unavailable")
 
     col_l, col_r = st.columns(2)
     with col_l:
@@ -1277,8 +1347,8 @@ elif st.session_state.active_view == "AI Lab":
             <div class="nebula-card">
                 <div class="nebula-card-title">Saved Model &amp; Dataset Status</div>
                 <div class="nebula-card-body">
-                    <strong>Model File:</strong> Loaded ({model_kb:.2f} KB)<br/>
-                    <strong>Dataset File:</strong> Loaded ({len(records)} records)<br/>
+                    <strong>Model File:</strong> {"Loaded (" + format(model_kb, ".2f") + " KB)" if model is not None else "Not installed"}<br/>
+                    <strong>Dataset File:</strong> {"Loaded (" + str(len(records)) + " records)" if records else "Not installed"}<br/>
                     <strong>Dataset Warnings:</strong> {len(dataset_warnings)}<br/>
                     <strong>Privacy:</strong> Local-only inference; no external network calls.
                 </div>

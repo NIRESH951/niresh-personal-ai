@@ -150,6 +150,37 @@
       "links": {
         "GitHub Repository": "https://github.com/NIRESH951/skillpath",
         "Live Demo": "https://skillpath-mauve.vercel.app/#/profile"
+      },
+      "case_study": {
+        "problem": "Learners often do not know which skills they are missing for a target role. Generic course sequences repeat topics they already know, while self-ratings alone do not prove mastery.",
+        "approach": "Compare a learner profile with target-career requirements, credit transferable knowledge, order learning by prerequisites, adapt pacing to weekly study time and verify progress with assessments. The plan can be recalculated as the learner progresses or tests out of a skill.",
+        "architecture": [
+          "React and TypeScript browser application.",
+          "Six deterministic specialist agents exchange typed JSON through an orchestrator; the agents are simulated workflow components, not six separate LLM calls.",
+          "Learner state is persisted in browser local storage.",
+          "The optional AI Mentor is a separate server-side Claude integration exposed through a Vercel API route with request validation and streamed responses."
+        ],
+        "project_work": [
+          "Built the browser-based career-guidance experience and the skill-gap-to-roadmap workflow.",
+          "Integrated learner profile inputs, target-role comparison, adaptive roadmap, progress and assessment views.",
+          "Connected the optional AI Mentor through a server-side API so the Anthropic key is not exposed to the browser."
+        ],
+        "verification": "The repository includes type-check, lint, unit/integration, production build, end-to-end, accessibility and responsive test scripts. Its README explains the readiness calculation and agent architecture.",
+        "screenshots": [
+          {
+            "path": "assets/projects/skillpath-dashboard.png",
+            "caption": "Career dashboard and learner readiness"
+          },
+          {
+            "path": "assets/projects/skillpath-roadmap.png",
+            "caption": "Prerequisite-aware learning roadmap"
+          },
+          {
+            "path": "assets/projects/skillpath-agents.png",
+            "caption": "Agent activity and orchestration"
+          }
+        ],
+        "public_evidence": "Source repository and deployed demo are linked below."
       }
     },
     {
@@ -168,6 +199,24 @@
       ],
       "links": {
         "GitHub Repository": "https://github.com/NIRESH951/weatheragent"
+      },
+      "case_study": {
+        "problem": "Weather, air-quality and current-news information is spread across separate sources. The project aims to consolidate the information into a scheduled briefing.",
+        "approach": "Fetch forecast and air-quality data, collect current news from publisher RSS feeds, clean and deduplicate article text, create concise summaries, then prepare an email briefing.",
+        "architecture": [
+          "Open-Meteo forecast and air-quality endpoints provide weather data.",
+          "RSS feeds from publishers provide international and Indian news items.",
+          "Python parsing and text-normalization helpers remove boilerplate, repeated sentences and low-value content.",
+          "Gmail SMTP sends the briefing; GitHub Actions supports scheduled and manual workflow execution."
+        ],
+        "project_work": [
+          "Implemented the Python data collection, parsing, summarization and email workflow in the public repository.",
+          "Configured GitHub Actions for scheduled execution and secret-based email credentials.",
+          "Kept API and email credentials in environment variables / repository secrets rather than source code."
+        ],
+        "verification": "The public repository includes the main Python workflow and a GitHub Actions workflow configured for a daily 06:30 IST briefing, with a manual dispatch option.",
+        "screenshots": [],
+        "public_evidence": "The public repository is available; no live dashboard screenshot is claimed."
       }
     },
     {
@@ -184,7 +233,25 @@
         "Trust Scoring",
         "Python"
       ],
-      "links": {}
+      "links": {},
+      "case_study": {
+        "problem": "People evaluating online internships, job offers and other opportunities may struggle to spot inconsistent details or suspicious signals before sharing information.",
+        "approach": "A hackathon prototype concept that extracts text using OCR, examines opportunity details with a locally run Llama 3.2 model, and surfaces explainable trust signals through Opportunity DNA and a Trust Integrity Score.",
+        "architecture": [
+          "Opportunity information and screenshots are the proposed inputs.",
+          "OCR-assisted extraction turns image or document content into text for inspection.",
+          "Llama 3.2 runs locally through Ollama in the prototype concept.",
+          "Opportunity DNA and a Trust Integrity Score summarize signals for human review; they are not a guarantee that an offer is genuine."
+        ],
+        "project_work": [
+          "Contributed to the ScamShield team prototype and its trust-assessment concept.",
+          "Helped shape the Opportunity DNA and Trust Integrity Score ideas for communicating risk signals.",
+          "Presented the project at KAHE Hackspora 2.0; the team achieved runner-up in Round 1."
+        ],
+        "verification": "Hackathon result recorded in the portfolio. A public source repository or reproducible demo has not been supplied, so this is clearly labelled as a prototype.",
+        "screenshots": [],
+        "public_evidence": "KAHE Hackspora 2.0 — Round 1 runner-up."
+      }
     },
     {
       "name": "RoadIQ — Road Damage Detection",
@@ -199,7 +266,25 @@
         "GPS",
         "Severity Classification"
       ],
-      "links": {}
+      "links": {},
+      "case_study": {
+        "problem": "Road potholes and cracks need to be identified and prioritized so maintenance teams can direct attention to the most urgent locations.",
+        "approach": "A road-monitoring concept combining visual damage detection, severity categories, GPS tagging and a Road Priority Score.",
+        "architecture": [
+          "Road images or video frames are the proposed computer-vision input.",
+          "Object-detection / visual classification identifies potholes and cracks.",
+          "Detected damage is categorized from low to critical severity.",
+          "GPS location and severity feed a Road Priority Score to support repair prioritization."
+        ],
+        "project_work": [
+          "Developed the road-damage detection project concept for VIT Vellore Sensora 2.0.",
+          "Defined the severity classification and location-aware priority workflow.",
+          "Presented the idea as a smart-community road-maintenance solution."
+        ],
+        "verification": "Participation at VIT Vellore Sensora 2.0 is recorded. No public source repository or measured detection accuracy has been supplied.",
+        "screenshots": [],
+        "public_evidence": "VIT Vellore Sensora 2.0 project participation."
+      }
     },
     {
       "name": "IntelliPDF",
@@ -214,7 +299,25 @@
         "PDF Processing",
         "Transformers"
       ],
-      "links": {}
+      "links": {},
+      "case_study": {
+        "problem": "Students often need to review long PDFs and academic reading material, making it difficult to find the important information quickly.",
+        "approach": "Extract PDF text, clean and structure the content, then generate concise study-focused summaries using NLP and transformer-based summarization.",
+        "architecture": [
+          "PDF ingestion and text extraction using Python PDF-processing tools.",
+          "Text normalization and section preparation before summarization.",
+          "NLP and transformer-based summarization experiments, including BART-style summarization.",
+          "Retrieval and vector-store approaches were explored as extensions rather than claimed as a verified production feature."
+        ],
+        "project_work": [
+          "Developed the document-summarization concept around making study material easier to review.",
+          "Worked on PDF text extraction and NLP summarization flow.",
+          "Focused the output on concise, study-oriented summaries rather than generic document rewriting."
+        ],
+        "verification": "Recorded as an academic NLP project. A public repository, final benchmark or deployed demo has not been supplied.",
+        "screenshots": [],
+        "public_evidence": "No public source repository or measured summary-quality result is currently linked."
+      }
     },
     {
       "name": "ATLAS — RAG Document Assistant",
@@ -231,7 +334,25 @@
         "Groq",
         "Tavily"
       ],
-      "links": {}
+      "links": {},
+      "case_study": {
+        "problem": "A general chatbot may answer from stale or unrelated knowledge instead of grounding responses in the user's uploaded documents or current sources.",
+        "approach": "A document-aware assistant prototype that ingests files, retrieves relevant passages, generates a grounded response and routes current-information questions to live search.",
+        "architecture": [
+          "Streamlit interface for document upload and chat.",
+          "PDF/text extraction, chunking and retrieval over uploaded content.",
+          "Prototype experiments with local Ollama models and hosted Groq inference.",
+          "Tavily live search for questions that require up-to-date information."
+        ],
+        "project_work": [
+          "Built and iterated on the document-upload and retrieval chatbot workflow.",
+          "Worked on combining the chatbot UI with document RAG and a live-search path.",
+          "Debugged retrieval routing and deployment configuration during the prototype."
+        ],
+        "verification": "Recorded as a prototype under iterative development. No public repository or stable public demo is currently linked.",
+        "screenshots": [],
+        "public_evidence": "Prototype; no external performance metrics claimed."
+      }
     },
     {
       "name": "SmartStudy",
@@ -248,7 +369,62 @@
         "Tailwind CSS",
         "Maven"
       ],
-      "links": {}
+      "links": {},
+      "case_study": {
+        "problem": "Students need a consistent way to identify weak topics, plan revision and understand how prepared they are for assessments.",
+        "approach": "A student learning workspace concept bringing adaptive study, weak-topic detection, revision planning, progress analytics, readiness tracking and focus support into one application.",
+        "architecture": [
+          "React, TypeScript and Tailwind CSS for the user interface.",
+          "Java / Maven application layer and MySQL for structured persistence.",
+          "Study workflows cover weak areas, adaptive revision, analytics, readiness and focus sessions."
+        ],
+        "project_work": [
+          "Designed the academic software project around a student study workflow.",
+          "Worked with a Java, MySQL and React-based application stack.",
+          "Defined modules for revision, weak-topic tracking, analytics and readiness."
+        ],
+        "verification": "Recorded as an academic software project. A public repository or production deployment has not been supplied.",
+        "screenshots": [],
+        "public_evidence": "No public source repository or deployment link is currently linked."
+      }
+    },
+    {
+      "name": "NIRESH Personal AI",
+      "featured": false,
+      "category": "Personal Knowledge Retrieval · Portfolio Application",
+      "status": "Public portfolio application; local retrieval model",
+      "tagline": "A personal portfolio combined with a transparent, local TF-IDF knowledge assistant.",
+      "description": "A Streamlit application that presents a professional portfolio and an optional local personal knowledge assistant. The retrieval pipeline uses a deterministic identity-intent resolver and TF-IDF similarity over structured question-and-answer records, with abstention for unsupported questions.",
+      "stack": [
+        "Python",
+        "Streamlit",
+        "Scikit-learn",
+        "TF-IDF",
+        "Joblib",
+        "JSONL",
+        "GitHub Actions"
+      ],
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/niresh-personal-ai"
+      },
+      "case_study": {
+        "problem": "Personal facts were split across static page content and chatbot records, which caused outdated profile displays and unreliable identity answers.",
+        "approach": "Separate public portfolio data into a structured JSON profile while keeping local Q&A data and fitted retrieval artifacts separate. Resolve assistant identity deterministically before TF-IDF retrieval and abstain when similarity is weak.",
+        "architecture": [
+          "Streamlit portfolio UI reads public profile data from data/public_profile.json.",
+          "Scikit-learn TF-IDF combines word and character n-gram features for question retrieval.",
+          "A deterministic intent resolver handles the assistant name and core owner identity intents.",
+          "Cosine-similarity thresholding supports abstention; private model and Q&A files are supplied locally."
+        ],
+        "project_work": [
+          "Built the Streamlit interface and public portfolio sections.",
+          "Implemented deterministic handling for assistant identity and profile-related intents.",
+          "Added training, evaluation and unit-test scripts for the local retrieval pipeline."
+        ],
+        "verification": "The repository includes training, evaluation and unit tests. The private dataset and fitted model are intentionally not committed; the public portfolio remains usable without those local artifacts.",
+        "screenshots": [],
+        "public_evidence": "Public GitHub repository; private retrieval artifacts remain local."
+      }
     }
   ],
   "experience": [
@@ -300,6 +476,9 @@
     "github": "https://github.com/NIRESH951",
     "skillpath_demo": "https://skillpath-mauve.vercel.app/#/profile",
     "skillpath_repository": "https://github.com/NIRESH951/skillpath",
-    "weatheragent_repository": "https://github.com/NIRESH951/weatheragent"
+    "weatheragent_repository": "https://github.com/NIRESH951/weatheragent",
+    "resume_pdf": "https://raw.githubusercontent.com/NIRESH951/niresh-personal-ai/main/assets/Niresh_B_Resume.pdf",
+    "portfolio_repository": "https://github.com/NIRESH951/niresh-personal-ai",
+    "linkedin": ""
   }
 }

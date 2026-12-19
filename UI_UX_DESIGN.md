@@ -238,10 +238,10 @@ The chat-first interface should retain dedicated portfolio pages.
 
 ### Family & Friends (public portfolio)
 
-- Show family relationships and names from the public portfolio profile file.
-- Show only non-sensitive friend display information (such as name, city, degree, or institution) when the person has agreed to have it stored.
+- Show family relationships and names from the committed public portfolio profile file.
+- Show only friend display information (such as name, city, degree, or institution) that is appropriate to share and has been provided with their permission.
 - Do not display government IDs, bank details, passwords, or third-party phone numbers.
-- Keep this view local and do not deploy it publicly without authentication and informed consent.
+- This page is public when the Streamlit application is deployed publicly; make sure each displayed person has agreed to the disclosure.
 
 ### Certifications
 
@@ -367,12 +367,12 @@ This is a suggested organisation; do not refactor the application solely to matc
 The public UI reads the following files from the repository:
 
 ```text
-data/public_profile.json   # private, machine-local profile data
+data/public_profile.json   # committed public portfolio profile
 assets/profile.webp          # portrait used on My Profile
 assets/profile_avatar.webp   # compact sidebar avatar
 ```
 
-The committed `data/public_profile.json` is public and is rendered in the profile, education, and family/friends pages. The approved portrait assets should be committed under `assets/`. Anyone can view, copy, or index these details. Never include government identity numbers, bank account details, passwords, or friends' phone numbers. The profile UI should display a graceful placeholder when an image is missing. Editing the public JSON and refreshing the app updates the profile and education views without retraining TF-IDF.
+The committed `data/public_profile.json` is public and is rendered in the profile, education, and family/friends pages. The approved portrait assets are committed under `assets/`. Anyone can view, copy, or index these details. The owner has explicitly chosen to publish the email, mobile number, broad location, and postal code currently in this file. Remove any such field immediately if it should no longer be public. Never include government identity numbers, bank account details, passwords, or friends' phone numbers. The profile UI should display a graceful placeholder when an image is missing. Editing the public JSON and refreshing the app updates the profile and education views without retraining TF-IDF.
 
 The public profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
 

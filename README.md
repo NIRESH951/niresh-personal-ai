@@ -142,7 +142,7 @@ The portrait files are committed in `assets/` and are publicly downloadable. The
 
 **Never add Aadhaar numbers, bank account numbers, passwords, API keys, or friends' private phone numbers.** The owner's email, mobile number, general location, and PIN code are published because the owner explicitly requested public visibility. Anyone can copy, index, or contact these details. Remove any field from `data/public_profile.json` if you no longer want it public. Family and friend display names are also public; do not add third-party contact numbers without their consent.
 
-A separate `dataset/local_profile.json` may be used for unshared local notes, but it must remain git-ignored and is not read by the public portfolio pages.
+The public profile JSON also includes the friend display details currently provided (Siva's city, degree and institution; Kavin's name). Only publish third-party details with their permission. Friends' phone numbers are deliberately omitted. `dataset/local_profile.json` is an optional, separate local-only notes file and is not used by the public profile pages.
 
 ## Knowledge-base record format
 

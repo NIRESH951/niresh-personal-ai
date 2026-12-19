@@ -93,7 +93,7 @@ Use a two-column layout:
 
 - **Left sidebar:** approximately 250–290 px wide, with a compact/collapsed state.
 - **Main workspace:** fills remaining width and owns the welcome screen or active conversation.
-- Keep the primary chat composer visually anchored near the bottom of the main workspace.
+- Keep the primary portfolio calls to action prominent and show direct GitHub and LinkedIn profile links on Home.
 - The main conversation area should scroll independently from the navigation when practical.
 
 ### 4.2 Sidebar structure

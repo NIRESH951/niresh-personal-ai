@@ -969,20 +969,26 @@ elif st.session_state.active_view == "Family & Friends":
         for idx, friend in enumerate(friends_items):
             if not isinstance(friend, dict):
                 continue
+
+            # Use Streamlit-native elements instead of interpolated HTML. This
+            # avoids malformed markup when optional friend fields are empty.
             with friend_cols[idx % 2]:
-                st.markdown(
-                    f"""
-                    <div class="nebula-card">
-                        <div class="nebula-card-title">{display_value(friend.get("name"), "Friend")}</div>
-                        <div class="nebula-card-body">
-                            {display_value(friend.get("degree"), "")}<br/>
-                            {display_value(friend.get("institution"), "")}
-                        </div>
-                        <div class="chat-meta-strip">{display_value(friend.get("city"), "")}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+                with st.container(border=True):
+                    st.markdown(f"**{display_value(friend.get('name'), 'Friend')}**")
+
+                    degree = display_value(friend.get("degree"), "")
+                    institution = display_value(friend.get("institution"), "")
+                    city = display_value(friend.get("city"), "")
+                    phone = display_value(friend.get("phone"), "")
+
+                    if degree:
+                        st.write(degree)
+                    if institution:
+                        st.write(institution)
+                    if city:
+                        st.caption(f"City: {city}")
+                    if phone:
+                        st.write(f"Mobile: {phone}")
     else:
         st.info("No friends have been added to the public profile.")
 

@@ -27,7 +27,7 @@ The UI must accurately represent the backend. The baseline model is a local TF-I
 - **Low visual noise:** use one primary accent, one secondary accent, restrained glow, and consistent spacing.
 - **Trust through transparency:** distinguish strong matches, uncertain matches, and unavailable information.
 - **Privacy by default:** do not surface date of birth, government identifiers, bank details, or private contact information on the landing screen.
-- **Local profile data:** the Profile, Education, and Family & Friends sections may read `data/public_profile.json` from the user's machine; this file must remain git-ignored.
+- **Public profile data:** Profile, Education, and Family & Friends read the committed `data/public_profile.json` file; these selected details are visible to anyone visiting the public repository/application.
 - **Portfolio photo:** load `assets/profile.webp` on the Profile page and `assets/profile_avatar.webp` in the sidebar. These are public portfolio assets when the owner has approved publication.
 - **Functional controls:** every visible button, card, menu item, and navigation control must perform its stated action.
 - **Responsive layout:** preserve readability on laptop and smaller screens.
@@ -217,7 +217,7 @@ The chat-first interface should retain dedicated portfolio pages.
 
 - Display the owner's local portfolio portrait from `assets/profile.webp` when present.
 - Display a compact circular avatar in the sidebar from `assets/profile_avatar.webp` when present.
-- Load editable profile fields from the private local file `data/public_profile.json`.
+- Load public profile fields from the committed `data/public_profile.json`.
 - Verified short introduction.
 - Technical skills as simple chips or grouped lists.
 - Career objective only when present in the source knowledge base.
@@ -362,9 +362,9 @@ This is a suggested organisation; do not refactor the application solely to matc
 - [ ] Automated tests pass.
 - [ ] The UI has been manually checked in the browser.
 
-## 12. Local profile file and photo assets
+## 12. Public profile file and photo assets
 
-The UI can read the following files from the local project directory:
+The public UI reads the following files from the repository:
 
 ```text
 data/public_profile.json   # private, machine-local profile data
@@ -372,9 +372,9 @@ assets/profile.webp          # portrait used on My Profile
 assets/profile_avatar.webp   # compact sidebar avatar
 ```
 
-The public repository includes only `dataset/local_profile.example.json` with placeholder values. The reviewed public profile and approved portfolio portraits may be committed. Keep sensitive identifiers, banking details, and private phone numbers out of the public data. The profile UI should display a graceful placeholder when an image or configuration file is missing. Editing the local JSON and refreshing the Streamlit app should update the profile and education views without retraining TF-IDF.
+The committed `data/public_profile.json` is public and is rendered in the profile, education, and family/friends pages. The approved portrait assets should be committed under `assets/`. Anyone can view, copy, or index these details. Never include government identity numbers, bank account details, passwords, or friends' phone numbers. The profile UI should display a graceful placeholder when an image is missing. Editing the public JSON and refreshing the app updates the profile and education views without retraining TF-IDF.
 
-The local profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
+The public profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
 
 ## 13. Design status and release rule
 

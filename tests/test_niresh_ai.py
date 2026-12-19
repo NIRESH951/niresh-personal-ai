@@ -1,6 +1,7 @@
 """Automated tests for NIRESH Personal AI v4 identity resolution and TF-IDF retrieval."""
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -188,14 +189,50 @@ class TestNireshPersonalAI(unittest.TestCase):
         self.assertIn("Welcome to your personal AI copilot", source)
         self.assertIn("Message NIRESH AI or ask anything about Niresh...", source)
         for section in [
-            "My Profile",
-            "Education",
+            "Home",
+            "About",
+            "Skills",
             "Projects",
+            "Experience",
+            "Education",
             "Certifications",
+            "Achievements",
+            "AI Assistant",
+            "Contact",
+            "AI Lab",
             "Settings",
-            "Help & Updates",
         ]:
             self.assertIn(section, source)
+
+        self.assertIn("@keyframes portfolioEnter", source)
+        self.assertIn("prefers-reduced-motion: reduce", source)
+        self.assertIn("data/public_profile.json", source)
+        self.assertIn("assets/profile.webp", source)
+        self.assertIn('if model is None:', source)
+        self.assertNotIn('active_view = "AI Chat"', source)
+
+    def test_public_portfolio_content_is_structured(self) -> None:
+        profile_path = PROJECT_ROOT / "data" / "public_profile.json"
+        self.assertTrue(profile_path.is_file())
+        profile = json.loads(profile_path.read_text(encoding="utf-8"))
+
+        self.assertIn("profile", profile)
+        self.assertIn("education", profile)
+        self.assertGreaterEqual(len(profile.get("projects", [])), 5)
+        self.assertGreaterEqual(len(profile.get("skill_groups", [])), 3)
+        self.assertGreaterEqual(len(profile.get("experience", [])), 1)
+        self.assertGreaterEqual(len(profile.get("certifications", [])), 1)
+        self.assertGreaterEqual(len(profile.get("achievements", [])), 3)
+
+        project_names = {p.get("name") for p in profile["projects"]}
+        self.assertIn("SkillPath AI", project_names)
+        self.assertIn("Weather & News Briefing Agent", project_names)
+
+        # Do not publish government ID, bank account or third-party phone fields.
+        serialized = json.dumps(profile).lower()
+        self.assertNotIn("aadhaar", serialized)
+        self.assertNotIn("bank_account", serialized)
+        self.assertNotIn("friend_phone", serialized)
 
 
 if __name__ == "__main__":

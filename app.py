@@ -32,6 +32,7 @@ EVAL_PATH = ROOT / "models" / "evaluation_report.json"
 PUBLIC_PROFILE_PATH = ROOT / "data" / "public_profile.json"
 PROFILE_IMAGE_PATH = ROOT / "assets" / "profile.webp"
 PROFILE_AVATAR_PATH = ROOT / "assets" / "profile_avatar.webp"
+RESUME_PATH = ROOT / "assets" / "Niresh_B_Resume.pdf"
 
 NAV_PAGES = [
     "Home",
@@ -42,6 +43,7 @@ NAV_PAGES = [
     "Education",
     "Certifications",
     "Achievements",
+    "Resume",
     "AI Assistant",
     "Contact",
     "AI Lab",
@@ -486,6 +488,18 @@ a {{
         scroll-behavior: auto !important;
     }}
 }}
+
+/* Project evidence gallery */
+[data-testid="stImage"] img {{
+    border-radius: 12px;
+}}
+[data-testid="stDownloadButton"] button {{
+    background: linear-gradient(135deg, #7136CA 0%, #5925B5 100%);
+    color: #F5F3FF;
+    border: 1px solid rgba(184, 138, 255, 0.45);
+    border-radius: 12px;
+    font-weight: 600;
+}}
 </style>
 """,
         unsafe_allow_html=True,
@@ -757,12 +771,16 @@ if st.session_state.active_view == "Home":
         st.markdown(f'<div class="welcome-title" style="text-align:left;font-size:2.65rem;">Hi, I’m {profile_name}.</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="section-header" style="font-size:1.35rem;">{headline}</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="welcome-subtitle" style="text-align:left;margin-left:0;">{intro}</div>', unsafe_allow_html=True)
-        cta1, cta2 = st.columns([1, 1])
+        cta1, cta2, cta3 = st.columns([1.15, 1, 1])
         with cta1:
             if st.button("Explore my projects", type="primary", width="stretch"):
                 st.session_state.active_view = "Projects"
                 st.rerun()
         with cta2:
+            if st.button("View resume", width="stretch"):
+                st.session_state.active_view = "Resume"
+                st.rerun()
+        with cta3:
             if st.button("Contact me", width="stretch"):
                 st.session_state.active_view = "Contact"
                 st.rerun()
@@ -791,6 +809,12 @@ if st.session_state.active_view == "Home":
         for idx, project in enumerate(display_projects):
             with cols[idx % len(cols)]:
                 with st.container(border=True):
+                    featured_images = project.get("case_study", {}).get("screenshots", []) if isinstance(project.get("case_study"), dict) else []
+                    if featured_images:
+                        first_image = featured_images[0]
+                        first_path = ROOT / str(first_image.get("path", ""))
+                        if first_path.is_file():
+                            st.image(str(first_path), caption=first_image.get("caption", "Project preview"), width="stretch")
                     st.markdown(f"**{display_value(project.get('name'), 'Project')}**")
                     st.caption(display_value(project.get("category"), "Portfolio project"))
                     st.write(display_value(project.get("tagline"), "Project details available in the Projects section."))
@@ -1154,35 +1178,80 @@ elif st.session_state.active_view == "Education":
 # ---------------------------------------------------------------------------
 
 elif st.session_state.active_view == "Projects":
-    st.markdown('<div class="section-header">Projects</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Selected AI, machine-learning, NLP and software projects.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">Selected Projects & Case Studies</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Problem, approach, architecture, implementation work and evidence for each project. Status labels distinguish deployed work from prototypes.</div>', unsafe_allow_html=True)
 
     if isinstance(portfolio_projects, list) and portfolio_projects:
         for idx, project in enumerate(portfolio_projects):
             if not isinstance(project, dict):
                 continue
+            case = project.get("case_study", {})
+            case = case if isinstance(case, dict) else {}
             with st.container(border=True):
-                title = display_value(project.get("name"), f"Project {idx + 1}")
-                st.markdown(f"### {title}")
-                if project.get("tagline"):
-                    st.markdown(f"**{project['tagline']}**")
+                head_left, head_right = st.columns([4, 1])
+                with head_left:
+                    st.markdown(f"### {display_value(project.get('name'), f'Project {idx + 1}')}")
+                    if project.get("tagline"):
+                        st.markdown(f"**{project['tagline']}**")
+                with head_right:
+                    st.caption(display_value(project.get("status"), "Status not specified"))
+                st.caption(display_value(project.get("category"), "Portfolio project"))
                 if project.get("description"):
                     st.write(project["description"])
+
                 stack = project.get("stack", [])
                 if isinstance(stack, list) and stack:
                     st.markdown(" ".join([f'<span class="nebula-badge badge-purple">{x}</span>' for x in stack]), unsafe_allow_html=True)
-                meta = [x for x in [project.get("category"), project.get("status")] if x]
-                if meta:
-                    st.caption(" · ".join(meta))
+
+                overview_left, overview_right = st.columns(2)
+                with overview_left:
+                    if case.get("problem"):
+                        st.markdown("**Problem**")
+                        st.write(case["problem"])
+                with overview_right:
+                    if case.get("approach"):
+                        st.markdown("**Approach**")
+                        st.write(case["approach"])
+
+                screenshots = case.get("screenshots", [])
+                valid_screenshots = []
+                for shot in screenshots if isinstance(screenshots, list) else []:
+                    if not isinstance(shot, dict):
+                        continue
+                    image_path = ROOT / str(shot.get("path", ""))
+                    if image_path.is_file():
+                        valid_screenshots.append((image_path, shot.get("caption", "Project screenshot")))
+                if valid_screenshots:
+                    with st.expander(f"View project screenshots ({len(valid_screenshots)})", expanded=False):
+                        image_cols = st.columns(min(3, len(valid_screenshots)))
+                        for shot_idx, (image_path, caption) in enumerate(valid_screenshots):
+                            with image_cols[shot_idx % len(image_cols)]:
+                                st.image(str(image_path), caption=caption, width="stretch")
+
+                with st.expander("Full case study", expanded=False):
+                    for label, key in [
+                        ("Architecture", "architecture"),
+                        ("Project work", "project_work"),
+                    ]:
+                        values = case.get(key, [])
+                        if values:
+                            st.markdown(f"**{label}**")
+                            for value in values:
+                                st.write(f"- {value}")
+                    if case.get("verification"):
+                        st.markdown("**Verification & limitations**")
+                        st.write(case["verification"])
+                    if case.get("public_evidence"):
+                        st.caption(case["public_evidence"])
+
                 links = project.get("links", {})
                 if isinstance(links, dict):
-                    link_cols = st.columns(max(1, len([v for v in links.values() if v])))
-                    link_idx = 0
-                    for label, url in links.items():
-                        if url:
+                    available_links = [(label, url) for label, url in links.items() if url]
+                    if available_links:
+                        link_cols = st.columns(min(3, len(available_links)))
+                        for link_idx, (label, url) in enumerate(available_links):
                             with link_cols[link_idx]:
                                 st.link_button(label, url, width="stretch")
-                            link_idx += 1
     else:
         st.info("No public project records are configured.")
 
@@ -1240,6 +1309,48 @@ elif st.session_state.active_view == "Achievements":
 # VIEW 9: CONTACT
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# VIEW: RESUME
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "Resume":
+    st.markdown('<div class="section-header">Resume</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">A concise, ATS-friendly overview of education, projects, skills and experience.</div>', unsafe_allow_html=True)
+    resume_url = social_links.get("resume_pdf") if isinstance(social_links, dict) else None
+
+    resume_left, resume_right = st.columns([2, 1])
+    with resume_left:
+        st.markdown("### Niresh B.")
+        st.write("B.E. Computer Science and Engineering — Artificial Intelligence and Machine Learning")
+        st.write("Kathir College of Engineering")
+        st.caption("Python · Java · AI/ML · NLP · RAG · Computer Vision")
+    with resume_right:
+        if RESUME_PATH.is_file():
+            st.download_button(
+                "Download resume (PDF)",
+                data=RESUME_PATH.read_bytes(),
+                file_name="Niresh_B_Resume.pdf",
+                mime="application/pdf",
+                type="primary",
+                width="stretch",
+            )
+        elif resume_url:
+            st.link_button("Open resume PDF", resume_url, width="stretch")
+        else:
+            st.warning("Resume PDF has not been added to the assets folder.")
+
+    if resume_url:
+        st.link_button("Open public PDF", resume_url)
+    st.markdown("### Selected work")
+    for project_name in ["SkillPath AI", "Weather & News Briefing Agent", "ScamShield", "RoadIQ — Road Damage Detection"]:
+        project = next((item for item in portfolio_projects if isinstance(item, dict) and item.get("name") == project_name), None)
+        if project:
+            st.markdown(f"**{project_name}**")
+            st.write(project.get("tagline", ""))
+    st.caption("A LinkedIn profile link can be added when the correct public URL is supplied.")
+
+# ---------------------------------------------------------------------------
+
 elif st.session_state.active_view == "Contact":
     st.markdown('<div class="section-header">Contact</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">For project collaboration, internships and professional opportunities.</div>', unsafe_allow_html=True)
@@ -1261,7 +1372,13 @@ elif st.session_state.active_view == "Contact":
         github_url = social_links.get("github") if isinstance(social_links, dict) else None
         if github_url:
             st.link_button("GitHub", github_url, width="stretch")
-        st.info("Please contact me by email for professional enquiries.")
+        resume_url = social_links.get("resume_pdf") if isinstance(social_links, dict) else None
+        if resume_url:
+            st.link_button("Download resume (PDF)", resume_url, width="stretch")
+        linkedin_url = social_links.get("linkedin") if isinstance(social_links, dict) else None
+        if linkedin_url:
+            st.link_button("LinkedIn", linkedin_url, width="stretch")
+        st.info("Email is the preferred channel for professional enquiries.")
 
 # ---------------------------------------------------------------------------
 # VIEW 6: SETTINGS

@@ -468,6 +468,38 @@
       ],
       "links": {
         "GitHub Repository": "https://github.com/NIRESH951/edupredict"
+      },
+      "case_study": {
+        "problem": "Teachers and students need a clearer view of expected academic performance, risk signals and possible improvement actions before final examinations.",
+        "approach": "A local Streamlit decision-support application that predicts final marks, classifies academic risk, identifies weak subjects, suggests study actions and generates student/class PDF reports.",
+        "architecture": [
+          "Streamlit multi-page interface with Admin, Teacher and Student workflows.",
+          "SQLite storage with Pandas and NumPy data processing.",
+          "Scikit-learn Random Forest regression/classification, Linear Regression baseline and Decision Tree comparison.",
+          "Joblib model versioning and ReportLab PDF reports.",
+          "A feature-leakage guard keeps final examination marks as the training target rather than a prediction input."
+        ],
+        "project_work": [
+          "Built an end-to-end academic ML workflow covering data validation, training, evaluation, prediction, explanation and reporting.",
+          "Implemented student risk analysis, weak-subject views, rule-based recommendations and a what-if simulator.",
+          "Added role-based access, CSV validation/import, model management and automated tests."
+        ],
+        "verification": "The public README reports 75 automated tests. Model metrics are from the bundled synthetic dataset's 408-record holdout, not real student data: Random Forest regression MAE 4.75, RMSE 6.13, R² 0.891; Random Forest risk-classification accuracy 0.770 and macro F1 0.778. These figures are not evidence of real-world school performance.",
+        "screenshots": [
+          {
+            "path": "assets/projects/edupredict-admin-dashboard.png",
+            "caption": "EduPredict admin dashboard"
+          },
+          {
+            "path": "assets/projects/edupredict-prediction-explained.png",
+            "caption": "Explainable student prediction"
+          },
+          {
+            "path": "assets/projects/edupredict-model-evaluation.png",
+            "caption": "Model evaluation using bundled synthetic data"
+          }
+        ],
+        "public_evidence": "Public source repository with bundled synthetic-data evaluation."
       }
     },
     {
@@ -485,6 +517,24 @@
       ],
       "links": {
         "GitHub Repository": "https://github.com/NIRESH951/chromadb-smart-metadata-search"
+      },
+      "case_study": {
+        "problem": "Semantic-search systems may need metadata to be corrected or reclassified without recomputing embeddings when the underlying document text has not changed.",
+        "approach": "A Python command-line project that stores text and sentence-transformer embeddings in ChromaDB, retrieves by semantic similarity, filters by metadata and updates metadata independently.",
+        "architecture": [
+          "Sentence Transformers all-MiniLM-L6-v2 encodes documents and queries.",
+          "ChromaDB stores text, IDs, vector embeddings and metadata.",
+          "Cosine-distance retrieval ranks semantically similar documents.",
+          "Metadata filters restrict results by category; metadata-only updates leave the original text embedding unchanged."
+        ],
+        "project_work": [
+          "Implemented the semantic-search and metadata-management workflow with an interactive command-line menu.",
+          "Added a sample dataset and category-based metadata filters.",
+          "Separated metadata changes from embedding regeneration so unchanged text retains its existing vector."
+        ],
+        "verification": "The repository README documents a 10-document sample dataset and notes that its similarity-style score is not a probability or guaranteed relevance percentage. No web UI or LLM answer generation is claimed.",
+        "screenshots": [],
+        "public_evidence": "Public command-line semantic-search project."
       }
     }
   ],

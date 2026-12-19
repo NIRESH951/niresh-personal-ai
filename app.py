@@ -844,13 +844,20 @@ elif st.session_state.active_view == "My Profile":
 
     st.markdown("### Public Contact")
     public_email = contact_data.get("email") if isinstance(contact_data, dict) else None
+    public_phone = contact_data.get("phone") if isinstance(contact_data, dict) else None
     public_location = contact_data.get("location") if isinstance(contact_data, dict) else None
+    public_postal_code = contact_data.get("postal_code") if isinstance(contact_data, dict) else None
     if public_email:
         st.write(f"**Email:** {public_email}")
+    if public_phone:
+        st.write(f"**Phone:** {public_phone}")
     if public_location:
         st.write(f"**Location:** {public_location}")
-    if not public_email and not public_location:
+    if public_postal_code:
+        st.write(f"**PIN code:** {public_postal_code}")
+    if not any([public_email, public_phone, public_location, public_postal_code]):
         st.info("Public contact details have not been added.")
+    st.caption("These contact details are intentionally visible to anyone viewing this public portfolio.")
 
 # ---------------------------------------------------------------------------
 # VIEW 3: EDUCATION
@@ -971,7 +978,7 @@ elif st.session_state.active_view == "Family & Friends":
     else:
         st.info("No friends have been added to the public profile.")
 
-    st.caption("This page displays only the names and general profile details selected for public sharing. Private identifiers, bank details, and phone numbers are not displayed.")
+    st.caption("Family names and the friend display details shown here are public. Government identity numbers, bank account details, and friends' private phone numbers are not published.")
 
 # ---------------------------------------------------------------------------
 # VIEW 4: PROJECTS

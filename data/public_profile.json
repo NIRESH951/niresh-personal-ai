@@ -185,7 +185,7 @@
     },
     {
       "name": "Weather & News Briefing Agent",
-      "featured": true,
+      "featured": false,
       "category": "Automation · Data Integration",
       "status": "Public repository",
       "tagline": "Combines local weather, air-quality and news updates into a briefing workflow.",
@@ -221,7 +221,7 @@
     },
     {
       "name": "ScamShield",
-      "featured": true,
+      "featured": false,
       "category": "Trust & Safety · Hackathon Project",
       "status": "Hackathon prototype · Round 1 runner-up",
       "tagline": "A scam-awareness concept for assessing the trustworthiness of online opportunities.",
@@ -255,7 +255,7 @@
     },
     {
       "name": "RoadIQ — Road Damage Detection",
-      "featured": true,
+      "featured": false,
       "category": "Computer Vision · Smart Communities",
       "status": "Hackathon prototype",
       "tagline": "Detects road damage and helps prioritize repairs using severity and location.",
@@ -266,7 +266,9 @@
         "GPS",
         "Severity Classification"
       ],
-      "links": {},
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/roadiq"
+      },
       "case_study": {
         "problem": "Road maintenance teams need more than a list of pothole detections: severity, location, history and human-impact context help prioritize repairs.",
         "approach": "A full-stack road-intelligence system that visualizes defects in a 3D demo city with a 2D fallback, scores defects using a transparent Road Priority Score, tracks inspection coverage and repair evidence.",
@@ -334,7 +336,9 @@
         "Groq",
         "Tavily"
       ],
-      "links": {},
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/ATLAS-AI-Live-Lookup"
+      },
       "case_study": {
         "problem": "A general chatbot can answer from stale or unrelated knowledge instead of grounding responses in uploaded documents or current sources.",
         "approach": "A Streamlit AI workspace that combines Groq chat, document RAG, live web search, context-window management, browser voice and image understanding.",
@@ -357,7 +361,7 @@
     },
     {
       "name": "SmartStudy",
-      "featured": false,
+      "featured": true,
       "category": "Learning Technology · Full Stack",
       "status": "Academic software project",
       "tagline": "A student learning workspace with revision, progress and readiness features.",
@@ -370,7 +374,9 @@
         "Tailwind CSS",
         "Maven"
       ],
-      "links": {},
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/smartstudy"
+      },
       "case_study": {
         "problem": "Students need an ongoing system to identify weak topics, plan revision, organize study time and understand exam readiness rather than using a static timetable.",
         "approach": "A full-stack study planner that adapts schedules, identifies weak topics from assessments, applies spaced repetition, estimates readiness, tracks focus sessions and displays analytics.",
@@ -440,6 +446,45 @@
         "verification": "The repository includes training, evaluation and unit tests. The private dataset and fitted model are intentionally not committed; the public portfolio remains usable without those local artifacts.",
         "screenshots": [],
         "public_evidence": "Public GitHub repository; private retrieval artifacts remain local."
+      }
+    },
+    {
+      "name": "EduPredict",
+      "featured": true,
+      "category": "Machine Learning · Academic Decision Support",
+      "status": "Public source · local Streamlit application",
+      "tagline": "Predict academic performance, explain risk signals and suggest improvement actions.",
+      "description": "A Streamlit application for student mark prediction, academic-risk classification, weak-subject analysis, personalized study recommendations and PDF reporting. It uses bundled synthetic demo data and is designed as an academic decision-support project, not a replacement for teachers.",
+      "stack": [
+        "Python",
+        "Streamlit",
+        "Scikit-learn",
+        "Random Forest",
+        "SQLite",
+        "Pandas",
+        "NumPy",
+        "Plotly",
+        "ReportLab"
+      ],
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/edupredict"
+      }
+    },
+    {
+      "name": "ChromaDB Smart Metadata Search",
+      "featured": false,
+      "category": "Semantic Search · Vector Databases",
+      "status": "Public command-line project",
+      "tagline": "Search documents by meaning and update metadata without regenerating unchanged embeddings.",
+      "description": "A Python command-line project using Sentence Transformers and ChromaDB to retrieve documents by semantic similarity, filter by metadata and update categories or topics without re-embedding unchanged text.",
+      "stack": [
+        "Python",
+        "ChromaDB",
+        "Sentence Transformers",
+        "all-MiniLM-L6-v2"
+      ],
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/chromadb-smart-metadata-search"
       }
     }
   ],

@@ -29,7 +29,7 @@ MODEL_PATH = ROOT / "models" / "niresh_personal_ai.joblib"
 DATA_PATH = ROOT / "dataset" / "personal_data.jsonl"
 METADATA_PATH = ROOT / "models" / "training_metadata.json"
 EVAL_PATH = ROOT / "models" / "evaluation_report.json"
-LOCAL_PROFILE_PATH = ROOT / "dataset" / "local_profile.json"
+PUBLIC_PROFILE_PATH = ROOT / "data" / "public_profile.json"
 PROFILE_IMAGE_PATH = ROOT / "assets" / "profile.webp"
 PROFILE_AVATAR_PATH = ROOT / "assets" / "profile_avatar.webp"
 
@@ -468,18 +468,18 @@ def get_project_records() -> list[dict[str, Any]]:
 
 
 
-def load_local_profile() -> dict[str, Any]:
-    """Load private, machine-local profile details; this file is git-ignored."""
-    data = read_json_safe(LOCAL_PROFILE_PATH)
+def load_public_profile() -> dict[str, Any]:
+    """Load the reviewed public portfolio profile committed in data/public_profile.json."""
+    data = read_json_safe(PUBLIC_PROFILE_PATH)
     return data if isinstance(data, dict) else {}
 
 
-local_profile = load_local_profile()
-profile_data = local_profile.get("profile", {})
-education_data = local_profile.get("education", {})
-contact_data = local_profile.get("contact", {})
-family_records = local_profile.get("family", [])
-friend_records = local_profile.get("friends", [])
+public_profile = load_public_profile()
+profile_data = public_profile.get("profile", {})
+education_data = public_profile.get("education", {})
+contact_data = public_profile.get("contact", {})
+family_records = public_profile.get("family", [])
+friend_records = public_profile.get("friends", [])
 skills_data = profile_data.get("skills", []) if isinstance(profile_data, dict) else []
 career_interests = profile_data.get("career_interests", []) if isinstance(profile_data, dict) else []
 
@@ -777,7 +777,7 @@ if st.session_state.active_view == "AI Chat":
 elif st.session_state.active_view == "My Profile":
     st.markdown('<div class="section-header">My Profile</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-sub">Profile information is loaded from your private local profile file.</div>',
+        '<div class="section-sub">Public portfolio information shared by Niresh.</div>',
         unsafe_allow_html=True,
     )
 
@@ -807,7 +807,7 @@ elif st.session_state.active_view == "My Profile":
         st.write(profile_status)
         st.write(profile_degree)
         st.write(f"{profile_institution} · {profile_location}")
-        st.caption("Portfolio photo and profile details are loaded from local files, not from the public GitHub repository.")
+        st.caption("Profile details are sourced from the public portfolio profile. The portrait appears when assets/profile.webp is added.")
 
     st.divider()
     c1, c2, c3, c4 = st.columns(4)
@@ -822,7 +822,7 @@ elif st.session_state.active_view == "My Profile":
 
     introduction = display_value(
         profile_data.get("introduction") if isinstance(profile_data, dict) else None,
-        answer_for("intro-001", "Add an introduction to dataset/local_profile.json."),
+        answer_for("intro-001", "Add an introduction to data/public_profile.json."),
     )
     st.markdown("### Introduction")
     st.write(introduction)
@@ -833,31 +833,24 @@ elif st.session_state.active_view == "My Profile":
         if isinstance(skills_data, list) and skills_data:
             st.write(" · ".join(str(skill) for skill in skills_data))
         else:
-            st.write(answer_for("skill-001", "Add skills to dataset/local_profile.json."))
+            st.write(answer_for("skill-001", "Add skills to data/public_profile.json."))
     with right:
         st.markdown("### Career Interests")
         if isinstance(career_interests, list) and career_interests:
             for interest in career_interests:
                 st.write(f"- {interest}")
         else:
-            st.write(answer_for("goal-001", "Add career interests to dataset/local_profile.json."))
+            st.write(answer_for("goal-001", "Add career interests to data/public_profile.json."))
 
-    with st.expander("Private contact and location details — local only"):
-        st.caption("This information is read from dataset/local_profile.json. Keep the file private and do not expose the app on a public network.")
-        has_contact = False
-        if isinstance(contact_data, dict):
-            for label, key in [
-                ("Email", "email"),
-                ("Phone", "phone"),
-                ("Location", "location"),
-                ("Postal code", "postal_code"),
-            ]:
-                value = contact_data.get(key)
-                if value:
-                    st.write(f"**{label}:** {value}")
-                    has_contact = True
-        if not has_contact:
-            st.info("No private contact details have been configured.")
+    st.markdown("### Public Contact")
+    public_email = contact_data.get("email") if isinstance(contact_data, dict) else None
+    public_location = contact_data.get("location") if isinstance(contact_data, dict) else None
+    if public_email:
+        st.write(f"**Email:** {public_email}")
+    if public_location:
+        st.write(f"**Location:** {public_location}")
+    if not public_email and not public_location:
+        st.info("Public contact details have not been added.")
 
 # ---------------------------------------------------------------------------
 # VIEW 3: EDUCATION
@@ -865,11 +858,11 @@ elif st.session_state.active_view == "My Profile":
 
 elif st.session_state.active_view == "Education":
     st.markdown('<div class="section-header">Education</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">School results and semester performance loaded from your local profile file</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">School results and semester performance from the public portfolio profile</div>', unsafe_allow_html=True)
 
     degree_description = display_value(
         education_data.get("degree_description") if isinstance(education_data, dict) else None,
-        answer_for("edu-001", "Add degree details to dataset/local_profile.json."),
+        answer_for("edu-001", "Add degree details to data/public_profile.json."),
     )
     st.markdown("### Degree Program")
     st.write(degree_description)
@@ -929,13 +922,8 @@ elif st.session_state.active_view == "Education":
 elif st.session_state.active_view == "Family & Friends":
     st.markdown('<div class="section-header">Family & Friends</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-sub">Private local-only details. This information is not part of the public GitHub repository.</div>',
+        '<div class="section-sub">Family and friends included in Niresh’s public portfolio profile.</div>',
         unsafe_allow_html=True,
-    )
-
-    st.warning(
-        "This page reads dataset/local_profile.json. Keep that file private and run the app on your own computer only. "
-        "Do not store Aadhaar numbers, bank details, passwords, or other people's phone numbers."
     )
 
     family_items = family_records if isinstance(family_records, list) else []
@@ -948,10 +936,17 @@ elif st.session_state.active_view == "Family & Friends":
             if not isinstance(member, dict):
                 continue
             with family_cols[idx % len(family_cols)]:
-                st.markdown(f"**{display_value(member.get('relationship'), 'Family member')}**")
-                st.write(display_value(member.get("name"), "Name not configured"))
+                st.markdown(
+                    f"""
+                    <div class="nebula-card">
+                        <div class="nebula-card-title">{display_value(member.get("relationship"), "Family")}</div>
+                        <div class="nebula-card-body">{display_value(member.get("name"), "Name not provided")}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
     else:
-        st.info("No family details configured in the private local profile.")
+        st.info("No family names have been added to the public profile.")
 
     st.markdown("### Friends")
     if friends_items:
@@ -960,17 +955,23 @@ elif st.session_state.active_view == "Family & Friends":
             if not isinstance(friend, dict):
                 continue
             with friend_cols[idx % 2]:
-                st.markdown(f"**{display_value(friend.get('name'), 'Friend')}**")
-                if friend.get("degree"):
-                    st.write(friend["degree"])
-                if friend.get("institution"):
-                    st.write(friend["institution"])
-                if friend.get("city"):
-                    st.caption(friend["city"])
+                st.markdown(
+                    f"""
+                    <div class="nebula-card">
+                        <div class="nebula-card-title">{display_value(friend.get("name"), "Friend")}</div>
+                        <div class="nebula-card-body">
+                            {display_value(friend.get("degree"), "")}<br/>
+                            {display_value(friend.get("institution"), "")}
+                        </div>
+                        <div class="chat-meta-strip">{display_value(friend.get("city"), "")}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
     else:
-        st.info("No friend details configured in the private local profile.")
+        st.info("No friends have been added to the public profile.")
 
-    st.caption("Only names and non-sensitive profile details are supported. Do not store or display friends' phone numbers without their explicit consent.")
+    st.caption("This page displays only the names and general profile details selected for public sharing. Private identifiers, bank details, and phone numbers are not displayed.")
 
 # ---------------------------------------------------------------------------
 # VIEW 4: PROJECTS

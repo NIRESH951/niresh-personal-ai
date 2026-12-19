@@ -784,6 +784,15 @@ if st.session_state.active_view == "Home":
             if st.button("Contact me", width="stretch"):
                 st.session_state.active_view = "Contact"
                 st.rerun()
+        profile_links_left, profile_links_right = st.columns(2)
+        with profile_links_left:
+            github_profile_url = social_links.get("github") if isinstance(social_links, dict) else None
+            if github_profile_url:
+                st.link_button("GitHub profile", github_profile_url, width="stretch")
+        with profile_links_right:
+            linkedin_profile_url = social_links.get("linkedin") if isinstance(social_links, dict) else None
+            if linkedin_profile_url:
+                st.link_button("LinkedIn profile", linkedin_profile_url, width="stretch")
     with hero_right:
         if PROFILE_IMAGE_PATH.is_file():
             st.image(str(PROFILE_IMAGE_PATH), width=210)

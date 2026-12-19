@@ -34,13 +34,18 @@ PROFILE_IMAGE_PATH = ROOT / "assets" / "profile.webp"
 PROFILE_AVATAR_PATH = ROOT / "assets" / "profile_avatar.webp"
 
 NAV_PAGES = [
-    "My Profile",
-    "Education",
+    "Home",
+    "About",
+    "Skills",
     "Projects",
+    "Experience",
+    "Education",
     "Certifications",
-    "Family & Friends",
+    "Achievements",
+    "AI Assistant",
+    "Contact",
+    "AI Lab",
     "Settings",
-    "Help & Updates",
 ]
 
 SUGGESTION_CARDS = [
@@ -441,26 +446,25 @@ def read_json_safe(path: Path) -> dict[str, Any]:
         return {}
 
 
-if not MODEL_PATH.is_file():
-    st.error(
-        f"Trained model not found at `{MODEL_PATH}`. "
-        "Run `python train_niresh.py` first."
-    )
-    st.stop()
+model: dict[str, Any] | None = None
+records: list[dict[str, Any]] = []
+dataset_warnings: list[str] = []
 
-if not DATA_PATH.is_file():
-    st.error(f"Personal dataset not found at `{DATA_PATH}`.")
-    st.stop()
-
-try:
-    model = get_model()
-    records, dataset_warnings = get_records_with_warnings()
-except Exception as exc:
-    st.error(f"Unable to load NIRESH Personal AI: {exc}")
-    st.stop()
-
-if not records:
-    st.error("No valid knowledge records found in the dataset.")
+# The portfolio must remain usable without the private local TF-IDF artifacts.
+# Only the AI Assistant depends on the local model and private Q&A dataset.
+if MODEL_PATH.is_file() and DATA_PATH.is_file():
+    try:
+        model = get_model()
+        records, dataset_warnings = get_records_with_warnings()
+        if not records:
+            dataset_warnings.append("No valid local Q&A records were found.")
+            model = None
+    except Exception as exc:
+        dataset_warnings.append(f"Local AI model could not be loaded: {exc}")
+        model = None
+        records = []
+else:
+    dataset_warnings.append("Local AI model or private Q&A dataset is not installed.")
     st.stop()
 
 record_map: dict[str, dict[str, Any]] = {str(r["id"]): r for r in records}
@@ -486,10 +490,14 @@ public_profile = load_public_profile()
 profile_data = public_profile.get("profile", {})
 education_data = public_profile.get("education", {})
 contact_data = public_profile.get("contact", {})
-family_records = public_profile.get("family", [])
-friend_records = public_profile.get("friends", [])
 skills_data = profile_data.get("skills", []) if isinstance(profile_data, dict) else []
+skill_groups = public_profile.get("skill_groups", [])
 career_interests = profile_data.get("career_interests", []) if isinstance(profile_data, dict) else []
+portfolio_projects = public_profile.get("projects", [])
+experience_records = public_profile.get("experience", [])
+certification_records = public_profile.get("certifications", [])
+achievement_records = public_profile.get("achievements", [])
+social_links = public_profile.get("links", {})
 
 
 def display_value(value: Any, fallback: str) -> str:
@@ -505,7 +513,7 @@ def display_value(value: Any, fallback: str) -> str:
 
 def init_session_state() -> None:
     if "active_view" not in st.session_state:
-        st.session_state.active_view = "AI Chat"
+        st.session_state.active_view = "Home"
     if "conversations" not in st.session_state:
         st.session_state.conversations = [
             {"id": 1, "title": "New Conversation", "messages": []}
@@ -557,7 +565,17 @@ def submit_question(question_text: str) -> None:
     if not conv["messages"]:
         conv["title"] = cleaned[:30] + ("..." if len(cleaned) > 30 else "")
 
-    result = predict(cleaned, model)
+    if model is None:
+        result = {
+            "answer": "The portfolio is available, but the local AI model is not configured on this installation. Add the private model and Q&A dataset locally to enable chat.",
+            "matched": False,
+            "score": 0.0,
+            "category": "system",
+            "source": "local_model_status",
+            "match_type": "unavailable",
+        }
+    else:
+        result = predict(cleaned, model)
     conv["messages"].append({"role": "user", "content": cleaned})
     conv["messages"].append({
         "role": "assistant",
@@ -617,7 +635,7 @@ with st.sidebar:
     st.markdown('<div class="sidebar-section-label">Recent Conversations</div>', unsafe_allow_html=True)
     for conv in st.session_state.conversations[:6]:
         is_active = (
-            st.session_state.active_view == "AI Chat"
+            st.session_state.active_view == "AI Assistant"
             and conv["id"] == st.session_state.active_conv_id
         )
         prefix = "• " if is_active else ""
@@ -630,7 +648,7 @@ with st.sidebar:
             st.session_state.active_view = "AI Chat"
             st.rerun()
 
-    st.markdown('<div class="sidebar-section-label">Knowledge Workspace</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-section-label">Portfolio Navigation</div>', unsafe_allow_html=True)
     for page in NAV_PAGES:
         btn_type = "primary" if st.session_state.active_view == page else "secondary"
         if st.button(page, key=f"nav_{page}", type=btn_type, width="stretch"):
@@ -641,9 +659,9 @@ with st.sidebar:
         f"""
         <div class="sidebar-status-box">
             <strong>NIRESH PERSONAL AI</strong>
-            <div><span class="status-dot"></span>Local model active</div>
+            <div><span class="status-dot"></span>{"Local model active" if model is not None else "Portfolio mode active"}</div>
             <div>TF-IDF Retrieval</div>
-            <div>{len(records)} Knowledge Records</div>
+            <div>{len(records)} Local Knowledge Records</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -651,10 +669,94 @@ with st.sidebar:
 
 
 # ---------------------------------------------------------------------------
-# VIEW 1: AI CHAT (WELCOME SCREEN + CONVERSATION + COMPOSER)
+# VIEW 1: PORTFOLIO HOME
 # ---------------------------------------------------------------------------
 
-if st.session_state.active_view == "AI Chat":
+if st.session_state.active_view == "Home":
+    profile_name = display_value(profile_data.get("name") if isinstance(profile_data, dict) else None, "Niresh")
+    headline = display_value(
+        profile_data.get("headline") if isinstance(profile_data, dict) else None,
+        "Computer Science & Engineering | AI/ML",
+    )
+    intro = display_value(
+        profile_data.get("hero_summary") if isinstance(profile_data, dict) else None,
+        "Building practical AI, machine-learning and software projects.",
+    )
+
+    hero_left, hero_right = st.columns([3, 1])
+    with hero_left:
+        st.markdown('<div class="nebula-badge badge-purple">PORTFOLIO · AI / ML</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="welcome-title" style="text-align:left;font-size:2.65rem;">Hi, I’m {profile_name}.</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="section-header" style="font-size:1.35rem;">{headline}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="welcome-subtitle" style="text-align:left;margin-left:0;">{intro}</div>', unsafe_allow_html=True)
+        cta1, cta2 = st.columns([1, 1])
+        with cta1:
+            if st.button("Explore my projects", type="primary", width="stretch"):
+                st.session_state.active_view = "Projects"
+                st.rerun()
+        with cta2:
+            if st.button("Contact me", width="stretch"):
+                st.session_state.active_view = "Contact"
+                st.rerun()
+    with hero_right:
+        if PROFILE_IMAGE_PATH.is_file():
+            st.image(str(PROFILE_IMAGE_PATH), width=210)
+        else:
+            st.markdown('<div class="nebula-card">NIRESH</div>', unsafe_allow_html=True)
+
+    st.divider()
+    project_count = len(portfolio_projects) if isinstance(portfolio_projects, list) else 0
+    skill_count = sum(len(x.get("items", [])) for x in skill_groups if isinstance(x, dict)) if isinstance(skill_groups, list) else len(skills_data)
+    experience_count = len(experience_records) if isinstance(experience_records, list) else 0
+    certification_count = len(certification_records) if isinstance(certification_records, list) else 0
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Projects", project_count)
+    m2.metric("Skills", skill_count)
+    m3.metric("Experience", experience_count)
+    m4.metric("Certifications", certification_count)
+
+    st.markdown("## Featured Projects")
+    if isinstance(portfolio_projects, list) and portfolio_projects:
+        featured = [p for p in portfolio_projects if isinstance(p, dict) and p.get("featured")]
+        display_projects = featured[:3] if featured else portfolio_projects[:3]
+        cols = st.columns(min(3, len(display_projects)))
+        for idx, project in enumerate(display_projects):
+            with cols[idx % len(cols)]:
+                with st.container(border=True):
+                    st.markdown(f"**{display_value(project.get('name'), 'Project')}**")
+                    st.caption(display_value(project.get("category"), "Portfolio project"))
+                    st.write(display_value(project.get("tagline"), "Project details available in the Projects section."))
+                    if st.button("View project", key=f"home_project_{idx}", width="stretch"):
+                        st.session_state.active_view = "Projects"
+                        st.rerun()
+    else:
+        st.info("Project details will appear here when added to data/public_profile.json.")
+
+    st.markdown("## Explore the portfolio")
+    explore = [
+        ("About", "Profile, interests and background"),
+        ("Skills", "Technical skills grouped by area"),
+        ("Experience", "Internship and practical experience"),
+        ("Education", "Academic history and results"),
+        ("Certifications", "Courses and credentials"),
+        ("Achievements", "Hackathons and extracurricular highlights"),
+        ("AI Assistant", "Try the local personal knowledge assistant"),
+    ]
+    exp_cols = st.columns(3)
+    for idx, (page, desc) in enumerate(explore):
+        with exp_cols[idx % 3]:
+            with st.container(border=True):
+                st.markdown(f"**{page}**")
+                st.caption(desc)
+                if st.button(f"Open {page}", key=f"home_nav_{idx}", width="stretch"):
+                    st.session_state.active_view = page
+                    st.rerun()
+
+# ---------------------------------------------------------------------------
+# VIEW 2: AI ASSISTANT (LOCAL TF-IDF CHAT)
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "AI Assistant":
     active_conv = get_active_conversation()
 
     if not active_conv["messages"]:
@@ -782,8 +884,8 @@ if st.session_state.active_view == "AI Chat":
 # VIEW 2: MY PROFILE
 # ---------------------------------------------------------------------------
 
-elif st.session_state.active_view == "My Profile":
-    st.markdown('<div class="section-header">My Profile</div>', unsafe_allow_html=True)
+elif st.session_state.active_view == "About":
+    st.markdown('<div class="section-header">About Me</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="section-sub">Public portfolio information shared by Niresh.</div>',
         unsafe_allow_html=True,
@@ -815,7 +917,7 @@ elif st.session_state.active_view == "My Profile":
         st.write(profile_status)
         st.write(profile_degree)
         st.write(f"{profile_institution} · {profile_location}")
-        st.caption("Profile details are sourced from the public portfolio profile. The portrait appears when assets/profile.webp is added.")
+        st.caption("Profile details are sourced from the public portfolio profile. Portfolio profile photo.")
 
     st.divider()
     c1, c2, c3, c4 = st.columns(4)
@@ -850,6 +952,10 @@ elif st.session_state.active_view == "My Profile":
         else:
             st.write(answer_for("goal-001", "Add career interests to data/public_profile.json."))
 
+    github_url = social_links.get("github") if isinstance(social_links, dict) else None
+    if github_url:
+        st.markdown(f"[GitHub profile]({github_url})")
+
     st.markdown("### Public Contact")
     public_email = contact_data.get("email") if isinstance(contact_data, dict) else None
     public_phone = contact_data.get("phone") if isinstance(contact_data, dict) else None
@@ -866,6 +972,51 @@ elif st.session_state.active_view == "My Profile":
     if not any([public_email, public_phone, public_location, public_postal_code]):
         st.info("Public contact details have not been added.")
     st.caption("These contact details are intentionally visible to anyone viewing this public portfolio.")
+
+# ---------------------------------------------------------------------------
+# VIEW 4: SKILLS
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "Skills":
+    st.markdown('<div class="section-header">Technical Skills</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Skills and tools grouped by the areas in which they have been used or studied.</div>', unsafe_allow_html=True)
+    if isinstance(skill_groups, list) and skill_groups:
+        for group in skill_groups:
+            if not isinstance(group, dict):
+                continue
+            st.markdown(f"### {display_value(group.get('category'), 'Skills')}")
+            chips = group.get("items", [])
+            if chips:
+                st.markdown(" ".join([f'<span class="nebula-badge badge-purple">{item}</span>' for item in chips]), unsafe_allow_html=True)
+            if group.get("description"):
+                st.caption(group["description"])
+    else:
+        st.info("Add skill_groups to data/public_profile.json.")
+
+# ---------------------------------------------------------------------------
+# VIEW 5: EXPERIENCE
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "Experience":
+    st.markdown('<div class="section-header">Experience</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Internship and practical experience.</div>', unsafe_allow_html=True)
+    if isinstance(experience_records, list) and experience_records:
+        for item in experience_records:
+            if not isinstance(item, dict):
+                continue
+            with st.container(border=True):
+                st.markdown(f"### {display_value(item.get('role'), 'Experience')}")
+                st.markdown(f"**{display_value(item.get('organization'), 'Organization not specified')}**")
+                meta = [x for x in [item.get("mode"), item.get("duration"), item.get("period")] if x]
+                if meta:
+                    st.caption(" · ".join(meta))
+                if item.get("summary"):
+                    st.write(item["summary"])
+                highlights = item.get("highlights", [])
+                for highlight in highlights if isinstance(highlights, list) else []:
+                    st.write(f"- {highlight}")
+    else:
+        st.info("Experience details have not been added yet.")
 
 # ---------------------------------------------------------------------------
 # VIEW 3: EDUCATION
@@ -931,118 +1082,118 @@ elif st.session_state.active_view == "Education":
     )
 
 # ---------------------------------------------------------------------------
-# VIEW 3A: FAMILY & FRIENDS (PRIVATE LOCAL DATA)
-# ---------------------------------------------------------------------------
-
-elif st.session_state.active_view == "Family & Friends":
-    st.markdown('<div class="section-header">Family & Friends</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="section-sub">Family and friends included in Niresh’s public portfolio profile.</div>',
-        unsafe_allow_html=True,
-    )
-
-    family_items = family_records if isinstance(family_records, list) else []
-    friends_items = friend_records if isinstance(friend_records, list) else []
-
-    st.markdown("### Family")
-    if family_items:
-        family_cols = st.columns(min(2, len(family_items)))
-        for idx, member in enumerate(family_items):
-            if not isinstance(member, dict):
-                continue
-            with family_cols[idx % len(family_cols)]:
-                st.markdown(
-                    f"""
-                    <div class="nebula-card">
-                        <div class="nebula-card-title">{display_value(member.get("relationship"), "Family")}</div>
-                        <div class="nebula-card-body">{display_value(member.get("name"), "Name not provided")}</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-    else:
-        st.info("No family names have been added to the public profile.")
-
-    st.markdown("### Friends")
-    if friends_items:
-        friend_cols = st.columns(2)
-        for idx, friend in enumerate(friends_items):
-            if not isinstance(friend, dict):
-                continue
-
-            # Use Streamlit-native elements instead of interpolated HTML. This
-            # avoids malformed markup when optional friend fields are empty.
-            with friend_cols[idx % 2]:
-                with st.container(border=True):
-                    st.markdown(f"**{display_value(friend.get('name'), 'Friend')}**")
-
-                    degree = display_value(friend.get("degree"), "")
-                    institution = display_value(friend.get("institution"), "")
-                    city = display_value(friend.get("city"), "")
-                    phone = display_value(friend.get("phone"), "")
-
-                    if degree:
-                        st.write(degree)
-                    if institution:
-                        st.write(institution)
-                    if city:
-                        st.caption(f"City: {city}")
-                    if phone:
-                        st.write(f"Mobile: {phone}")
-    else:
-        st.info("No friends have been added to the public profile.")
-
-    st.caption("Family names and the friend display details shown here are public. Government identity numbers, bank account details, and friends' private phone numbers are not published.")
-
-# ---------------------------------------------------------------------------
-# VIEW 4: PROJECTS
+# VIEW 6: PROJECTS
 # ---------------------------------------------------------------------------
 
 elif st.session_state.active_view == "Projects":
     st.markdown('<div class="section-header">Projects</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Verified project records from the local personal knowledge base</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Selected AI, machine-learning, NLP and software projects.</div>', unsafe_allow_html=True)
 
-    for idx, proj in enumerate(get_project_records(), start=1):
-        name = str(proj["id"]).replace("proj-", "").upper()
-        st.markdown(
-            f"""
-            <div class="nebula-card">
-                <div class="nebula-card-title">{idx}. {name}</div>
-                <div class="nebula-card-body">{proj["answer"]}</div>
-                <div class="chat-meta-strip">Record ID: {proj["id"]} &bull; Source: {proj.get("source", "personal_data.jsonl")}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
+    if isinstance(portfolio_projects, list) and portfolio_projects:
+        for idx, project in enumerate(portfolio_projects):
+            if not isinstance(project, dict):
+                continue
+            with st.container(border=True):
+                title = display_value(project.get("name"), f"Project {idx + 1}")
+                st.markdown(f"### {title}")
+                if project.get("tagline"):
+                    st.markdown(f"**{project['tagline']}**")
+                if project.get("description"):
+                    st.write(project["description"])
+                stack = project.get("stack", [])
+                if isinstance(stack, list) and stack:
+                    st.markdown(" ".join([f'<span class="nebula-badge badge-purple">{x}</span>' for x in stack]), unsafe_allow_html=True)
+                meta = [x for x in [project.get("category"), project.get("status")] if x]
+                if meta:
+                    st.caption(" · ".join(meta))
+                links = project.get("links", {})
+                if isinstance(links, dict):
+                    link_cols = st.columns(max(1, len([v for v in links.values() if v])))
+                    link_idx = 0
+                    for label, url in links.items():
+                        if url:
+                            with link_cols[link_idx]:
+                                st.link_button(label, url, width="stretch")
+                            link_idx += 1
+    else:
+        st.info("No public project records are configured.")
 
 # ---------------------------------------------------------------------------
-# VIEW 5: CERTIFICATIONS
+# VIEW 7: CERTIFICATIONS
 # ---------------------------------------------------------------------------
 
 elif st.session_state.active_view == "Certifications":
     st.markdown('<div class="section-header">Certifications</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Verified course certifications and component scores</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Professional courses and verified learning credentials.</div>', unsafe_allow_html=True)
+    if isinstance(certification_records, list) and certification_records:
+        for cert in certification_records:
+            if not isinstance(cert, dict):
+                continue
+            with st.container(border=True):
+                st.markdown(f"### {display_value(cert.get('name'), 'Certification')}")
+                if cert.get("provider"):
+                    st.caption(cert["provider"])
+                if cert.get("category"):
+                    st.write(cert["category"])
+                if cert.get("score"):
+                    st.metric("Score", cert["score"])
+                if cert.get("grade"):
+                    st.write(f"**Grade:** {cert['grade']}")
+                if cert.get("details"):
+                    st.write(cert["details"])
+                if cert.get("certificate_url"):
+                    st.link_button("View certificate", cert["certificate_url"])
+    else:
+        st.info("Certification details have not been added.")
 
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.metric("Course", "NPTEL Joy of Computing Python")
-    with c2:
-        st.metric("Reported Score", "81%")
-    with c3:
-        st.metric("Component Scores", "57/75 & 24.1/25")
+# ---------------------------------------------------------------------------
+# VIEW 8: ACHIEVEMENTS
+# ---------------------------------------------------------------------------
 
-    st.markdown(
-        f"""
-        <div class="nebula-card">
-            <div class="nebula-card-title">NPTEL Joy of Computing Python</div>
-            <div class="nebula-card-body">{answer_for("cert-001")}</div>
-            <div class="chat-meta-strip">Record ID: cert-001 &bull; Source: {record_map.get("cert-001", {}).get("source", "User-provided details")}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+elif st.session_state.active_view == "Achievements":
+    st.markdown('<div class="section-header">Achievements & Activities</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">Hackathon participation, awards and extracurricular activities.</div>', unsafe_allow_html=True)
+    if isinstance(achievement_records, list) and achievement_records:
+        for item in achievement_records:
+            if not isinstance(item, dict):
+                continue
+            with st.container(border=True):
+                st.markdown(f"### {display_value(item.get('title'), 'Achievement')}")
+                if item.get("organization"):
+                    st.caption(item["organization"])
+                if item.get("description"):
+                    st.write(item["description"])
+                if item.get("result"):
+                    st.write(f"**Result:** {item['result']}")
+    else:
+        st.info("Achievement details have not been added.")
 
+# ---------------------------------------------------------------------------
+# VIEW 9: CONTACT
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "Contact":
+    st.markdown('<div class="section-header">Contact</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">For project collaboration, internships and professional opportunities.</div>', unsafe_allow_html=True)
+    contact_left, contact_right = st.columns(2)
+    with contact_left:
+        email = contact_data.get("email") if isinstance(contact_data, dict) else None
+        phone = contact_data.get("phone") if isinstance(contact_data, dict) else None
+        location = contact_data.get("location") if isinstance(contact_data, dict) else None
+        if email:
+            st.markdown(f"**Email**  \n[{email}](mailto:{email})")
+        if phone:
+            st.markdown(f"**Phone**  \n[{phone}](tel:{phone})")
+        if location:
+            st.markdown(f"**Location**  \n{location}")
+        postal = contact_data.get("postal_code") if isinstance(contact_data, dict) else None
+        if postal:
+            st.markdown(f"**PIN code**  \n{postal}")
+    with contact_right:
+        github_url = social_links.get("github") if isinstance(social_links, dict) else None
+        if github_url:
+            st.link_button("GitHub", github_url, width="stretch")
+        st.info("Please contact me by email for professional enquiries.")
 
 # ---------------------------------------------------------------------------
 # VIEW 6: SETTINGS
@@ -1079,8 +1230,8 @@ elif st.session_state.active_view == "Settings":
 # VIEW 7: HELP & UPDATES (MODEL DETAILS + EVALUATION + GUIDE)
 # ---------------------------------------------------------------------------
 
-elif st.session_state.active_view == "Help & Updates":
-    st.markdown('<div class="section-header">Help &amp; Updates — Model Details</div>', unsafe_allow_html=True)
+elif st.session_state.active_view == "AI Lab":
+    st.markdown('<div class="section-header">AI Lab — Model Details</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">Local TF-IDF retrieval architecture, training status, and evaluation metrics</div>', unsafe_allow_html=True)
 
     st.info(

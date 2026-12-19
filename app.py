@@ -421,34 +421,34 @@ footer {{
 }}
 
 /* NEBULA SIGNAL FLOW — visible, restrained portfolio motion */
-@keyframes nebulaDrift {
-    0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-    50%  { transform: translate3d(1.5%, 1%, 0) scale(1.035); }
-    100% { transform: translate3d(-0.5%, 1.5%, 0) scale(1.015); }
-}
-@keyframes heroReveal {
-    from { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(3px); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
-}
-@keyframes portraitReveal {
-    from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.975); clip-path: inset(12% 0 0 0 round 18px); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0 0 round 18px); }
-}
-@keyframes buttonReveal {
-    from { opacity: 0; transform: translate3d(0, 10px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes cardReveal {
-    from { opacity: 0; transform: translate3d(0, 16px, 0); }
-    to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
+@keyframes nebulaDrift {{
+    0%   {{ transform: translate3d(-1.5%, -1%, 0) scale(1); }}
+    50%  {{ transform: translate3d(1.5%, 1%, 0) scale(1.035); }}
+    100% {{ transform: translate3d(-0.5%, 1.5%, 0) scale(1.015); }}
+}}
+@keyframes heroReveal {{
+    from {{ opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(3px); }}
+    to   {{ opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }}
+}}
+@keyframes portraitReveal {{
+    from {{ opacity: 0; transform: translate3d(0, 16px, 0) scale(.975); clip-path: inset(12% 0 0 0 round 18px); }}
+    to   {{ opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0 0 round 18px); }}
+}}
+@keyframes buttonReveal {{
+    from {{ opacity: 0; transform: translate3d(0, 10px, 0); }}
+    to   {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+}}
+@keyframes cardReveal {{
+    from {{ opacity: 0; transform: translate3d(0, 16px, 0); }}
+    to   {{ opacity: 1; transform: translate3d(0, 0, 0); }}
+}}
 
 /* Slow ambient color field behind the page; content stays above it. */
-.stApp {
+.stApp {{
     position: relative;
     isolation: isolate;
-}
-.stApp::before {
+}}
+.stApp::before {{
     content: "";
     position: fixed;
     inset: -18%;
@@ -459,50 +459,50 @@ footer {{
         radial-gradient(ellipse at 82% 38%, rgba(60, 95, 190, .10), transparent 32%),
         radial-gradient(ellipse at 58% 88%, rgba(184, 138, 255, .08), transparent 36%);
     animation: nebulaDrift 24s ease-in-out infinite alternate;
-}
-.block-container {
+}}
+.block-container {{
     position: relative;
     animation: heroReveal 720ms cubic-bezier(.2,.72,.2,1) both;
-}
+}}
 
 /* Hero text enters in a deliberate sequence. */
-.hero-badge {
+.hero-badge {{
     display: inline-block;
     animation: heroReveal 680ms cubic-bezier(.2,.72,.2,1) 80ms both;
-}
-.hero-title {
+}}
+.hero-title {{
     animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 190ms both;
-}
-.hero-role {
+}}
+.hero-role {{
     animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 320ms both;
-}
-.hero-description {
+}}
+.hero-description {{
     animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 450ms both;
-}
+}}
 
 /* Portrait and project evidence reveal softly after the hero copy. */
-.block-container [data-testid="stImage"] img {
+.block-container [data-testid="stImage"] img {{
     animation: portraitReveal 900ms cubic-bezier(.2,.72,.2,1) 420ms both;
     transition: transform 260ms ease, filter 260ms ease, box-shadow 260ms ease;
     border-radius: 12px;
-}
-.block-container [data-testid="stImage"] img:hover {
+}}
+.block-container [data-testid="stImage"] img:hover {{
     transform: translateY(-3px) scale(1.018);
     filter: saturate(1.06);
-}
+}}
 
 /* Buttons and bordered project cards have clear interaction feedback. */
-.stButton > button {
+.stButton > button {{
     position: relative;
     overflow: hidden;
     transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
     animation: buttonReveal 640ms cubic-bezier(.2,.72,.2,1) 260ms both;
-}
-.stButton > button:hover {
+}}
+.stButton > button:hover {{
     transform: translateY(-3px);
     box-shadow: 0 10px 26px rgba(113, 54, 202, .24);
-}
-.stButton > button::after {
+}}
+.stButton > button::after {{
     content: "";
     position: absolute;
     inset: 0;
@@ -510,24 +510,24 @@ footer {{
     background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.13) 48%, transparent 72%);
     transform: translateX(-130%);
     transition: transform 650ms ease;
-}
-.stButton > button:hover::after {
+}}
+.stButton > button:hover::after {{
     transform: translateX(130%);
-}
-[data-testid="stVerticalBlockBorderWrapper"] {
+}}
+[data-testid="stVerticalBlockBorderWrapper"] {{
     border-color: rgba(128, 111, 170, .27) !important;
     background: linear-gradient(145deg, rgba(25, 25, 48, .92), rgba(14, 17, 34, .88));
     border-radius: 18px !important;
     transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
-}
-[data-testid="stVerticalBlockBorderWrapper"]:hover {
+}}
+[data-testid="stVerticalBlockBorderWrapper"]:hover {{
     transform: translateY(-4px);
     border-color: rgba(184, 138, 255, .68) !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, .22), 0 0 24px rgba(113, 54, 202, .10);
-}
+}}
 
 /* Keep the motion subtle and fully disable it for reduced-motion users. */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {{
     .stApp::before,
     .block-container,
     .hero-badge,
@@ -535,13 +535,13 @@ footer {{
     .hero-role,
     .hero-description,
     .block-container [data-testid="stImage"] img,
-    .stButton > button {
+    .stButton > button {{
         animation: none !important;
         transition: none !important;
         transform: none !important;
         filter: none !important;
-    }
-}
+    }}
+}}
 
 /* Project evidence gallery */
 [data-testid="stImage"] img {{

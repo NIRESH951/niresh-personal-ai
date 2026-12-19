@@ -2,7 +2,7 @@
 
 A local personal-knowledge assistant and digital portfolio concept built around Python, Streamlit, and a custom TF-IDF retrieval model.
 
-> **Project status:** The GitHub repository currently contains project documentation and a UI/UX specification. The application source code, local dataset, and fitted model have not yet been added to the repository root. The design described below is the target interface specification, not a claim that every screen or interaction is already implemented.
+> **Project status:** The repository includes the Streamlit application source, model utilities, tests, and project documentation. The actual personal dataset, fitted model, private local profile, and portrait assets remain local and are intentionally excluded from GitHub. Some profile UI sections load from a machine-local `dataset/local_profile.json` file.
 
 ## Overview
 
@@ -124,6 +124,25 @@ python -m streamlit run app.py
 ```
 
 Open `http://localhost:8501` in a browser. The commands above apply once the corresponding source files and local data are present.
+
+## Private local profile and portrait
+
+The Profile, Education, and Family & Friends views can read a separate machine-local configuration file:
+
+```text
+dataset/local_profile.json
+assets/profile.webp
+assets/profile_avatar.webp
+```
+
+- Create `dataset/local_profile.json` on your own computer using your own data.
+- Place your portrait files in the local `assets/` directory.
+- These paths are excluded by the root `.gitignore`.
+- Do not remove these ignore rules or upload the private profile file, personal contact information, government identifiers, bank details, or other people's contact details.
+- The example file `dataset/local_profile.example.json` documents the supported structure with placeholder values only.
+- The local profile updates the portfolio UI; it is separate from the TF-IDF chatbot knowledge base. The chatbot will not automatically answer from this file.
+
+If you edit the JSON while Streamlit is running, refresh the page or restart the app to reload the profile data.
 
 ## Knowledge-base record format
 

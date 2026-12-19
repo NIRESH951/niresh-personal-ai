@@ -1,0 +1,41 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache / build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local personal knowledge and model artifacts
+# Keep real profile data and derived fitted models out of Git.
+dataset/personal_data.jsonl
+models/*.joblib
+models/*.pkl
+models/*.pickle
+models/training_metadata.json
+
+# Backups and local exports
+BACKUP*/
+NIRESH_PERSONAL_AI_EXPORT*/
+NIRESH_MODEL*_TEST/
+NIRESH_PERSONAL_AI_MODEL_*.zip
+*.zip
+
+# Local runtime / logs
+.streamlit/secrets.toml
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor / OS noise
+.vscode/
+.idea/

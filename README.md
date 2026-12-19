@@ -52,8 +52,8 @@ The website contains ten project case studies. Each card separates the problem, 
 | **SkillPath AI** | Adaptive career guidance with six deterministic browser-side specialist agents and an optional server-side Claude Mentor | [GitHub](https://github.com/NIRESH951/skillpath) · [Live demo](https://skillpath-mauve.vercel.app/#/profile) |
 | **EduPredict** | Academic mark prediction, risk classification, recommendations and PDF reports | [GitHub](https://github.com/NIRESH951/edupredict) |
 | **SmartStudy** | Full-stack study planner, weak-topic detection, SM-2 revision, exam readiness and analytics | [GitHub](https://github.com/NIRESH951/smartstudy) |
-| **RoadIQ** | 3D road-intelligence demo, repair prioritization and inspection coverage | [GitHub](https://github.com/NIRESH951/roadiq) |
-| **ATLAS** | Groq chat, document RAG, ChromaDB, live search, voice and image understanding | [GitHub](https://github.com/NIRESH951/ATLAS-AI-Live-Lookup) |
+| **RoadIQ — Road Damage Detection** | 3D road-intelligence demo, repair prioritization and inspection coverage | [GitHub](https://github.com/NIRESH951/roadiq) |
+| **ATLAS — RAG Document Assistant** | Groq chat, document RAG, ChromaDB, live search, voice and image understanding | [GitHub](https://github.com/NIRESH951/ATLAS-AI-Live-Lookup) |
 | **Weather & News Briefing Agent** | Open-Meteo, RSS, Python summarization and scheduled email workflow | [GitHub](https://github.com/NIRESH951/weatheragent) |
 | **ChromaDB Smart Metadata Search** | Sentence-transformer semantic retrieval and metadata-only updates | [GitHub](https://github.com/NIRESH951/chromadb-smart-metadata-search) |
 | **NIRESH Personal AI** | Public portfolio with optional TF-IDF knowledge retrieval assistant | This repository |

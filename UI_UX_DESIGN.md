@@ -27,8 +27,8 @@ The UI must accurately represent the backend. The baseline model is a local TF-I
 - **Low visual noise:** use one primary accent, one secondary accent, restrained glow, and consistent spacing.
 - **Trust through transparency:** distinguish strong matches, uncertain matches, and unavailable information.
 - **Privacy by default:** do not surface date of birth, government identifiers, bank details, or private contact information on the landing screen.
-- **Local profile data:** the Profile, Education, and Family & Friends sections may read `dataset/local_profile.json` from the user's machine; this file must remain git-ignored.
-- **Portfolio photo:** load `assets/profile.webp` on the Profile page and `assets/profile_avatar.webp` in the sidebar. These personal image files should remain local unless the owner deliberately chooses to publish them.
+- **Local profile data:** the Profile, Education, and Family & Friends sections may read `data/public_profile.json` from the user's machine; this file must remain git-ignored.
+- **Portfolio photo:** load `assets/profile.webp` on the Profile page and `assets/profile_avatar.webp` in the sidebar. These are public portfolio assets when the owner has approved publication.
 - **Functional controls:** every visible button, card, menu item, and navigation control must perform its stated action.
 - **Responsive layout:** preserve readability on laptop and smaller screens.
 
@@ -217,7 +217,7 @@ The chat-first interface should retain dedicated portfolio pages.
 
 - Display the owner's local portfolio portrait from `assets/profile.webp` when present.
 - Display a compact circular avatar in the sidebar from `assets/profile_avatar.webp` when present.
-- Load editable profile fields from the private local file `dataset/local_profile.json`.
+- Load editable profile fields from the private local file `data/public_profile.json`.
 - Verified short introduction.
 - Technical skills as simple chips or grouped lists.
 - Career objective only when present in the source knowledge base.
@@ -236,9 +236,9 @@ The chat-first interface should retain dedicated portfolio pages.
 - Project title, short description, technologies, status, and repository/demo link only when backed by actual project data.
 - Do not fabricate features, metrics, user counts, or outcomes.
 
-### Family & Friends (local-only)
+### Family & Friends (public portfolio)
 
-- Show family relationships and names from the private local profile file.
+- Show family relationships and names from the public portfolio profile file.
 - Show only non-sensitive friend display information (such as name, city, degree, or institution) when the person has agreed to have it stored.
 - Do not display government IDs, bank details, passwords, or third-party phone numbers.
 - Keep this view local and do not deploy it publicly without authentication and informed consent.
@@ -367,12 +367,12 @@ This is a suggested organisation; do not refactor the application solely to matc
 The UI can read the following files from the local project directory:
 
 ```text
-dataset/local_profile.json   # private, machine-local profile data
+data/public_profile.json   # private, machine-local profile data
 assets/profile.webp          # portrait used on My Profile
 assets/profile_avatar.webp   # compact sidebar avatar
 ```
 
-The public repository includes only `dataset/local_profile.example.json` with placeholder values. The actual local profile file and personal portrait files must remain excluded by `.gitignore`. The profile UI should display a graceful placeholder when an image or configuration file is missing. Editing the local JSON and refreshing the Streamlit app should update the profile and education views without retraining TF-IDF.
+The public repository includes only `dataset/local_profile.example.json` with placeholder values. The reviewed public profile and approved portfolio portraits may be committed. Keep sensitive identifiers, banking details, and private phone numbers out of the public data. The profile UI should display a graceful placeholder when an image or configuration file is missing. Editing the local JSON and refreshing the Streamlit app should update the profile and education views without retraining TF-IDF.
 
 The local profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
 

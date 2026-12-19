@@ -2,7 +2,7 @@
 
 A local personal-knowledge assistant and digital portfolio concept built around Python, Streamlit, and a custom TF-IDF retrieval model.
 
-> **Project status:** The repository includes the Streamlit application source, model utilities, tests, and project documentation. The actual personal dataset, fitted model, private local profile, and portrait assets remain local and are intentionally excluded from GitHub. Some profile UI sections load from a machine-local `dataset/local_profile.json` file.
+> **Project status:** The repository includes the Streamlit application source, model utilities, tests, and project documentation. The actual Q&A dataset and fitted model remain local. The reviewed public portfolio profile and approved portrait assets can be committed. Some profile UI sections load from a machine-local `dataset/local_profile.json` file.
 
 ## Overview
 
@@ -136,9 +136,9 @@ assets/profile_avatar.webp
 ```
 
 - Create `dataset/local_profile.json` on your own computer using your own data.
-- Place your portrait files in the local `assets/` directory.
-- These paths are excluded by the root `.gitignore`.
-- Do not remove these ignore rules or upload the private profile file, personal contact information, government identifiers, bank details, or other people's contact details.
+- The public portfolio portrait files belong in `assets/profile.webp` and `assets/profile_avatar.webp`.
+- The public profile JSON contains only reviewed portfolio information; it excludes Aadhaar, bank details, personal phone numbers, and postal code.
+- Do not add private identifiers, bank details, or third-party phone numbers to public files.
 - The example file `dataset/local_profile.example.json` documents the supported structure with placeholder values only.
 - The local profile updates the portfolio UI; it is separate from the TF-IDF chatbot knowledge base. The chatbot will not automatically answer from this file.
 

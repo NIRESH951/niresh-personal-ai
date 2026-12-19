@@ -32,7 +32,7 @@ The UI must accurately represent the backend. The baseline model is a local TF-I
 
 ## 2. Design principles
 
-- **Chat-first:** make the assistant the primary surface; keep portfolio navigation secondary but easy to reach.
+- **Portfolio-first:** make the developer, selected work and contact/resume actions the primary experience; keep the AI assistant as a supporting feature.
 - **Original identity:** use NIRESH AI / NIRESH Personal AI branding, not Nebula branding.
 - **Low visual noise:** use one primary accent, one secondary accent, restrained glow, and consistent spacing.
 - **Trust through transparency:** distinguish strong matches, uncertain matches, and unavailable information.
@@ -397,7 +397,7 @@ assets/profile_avatar.webp   # compact sidebar avatar
 
 The committed `data/public_profile.json` is public and is rendered in the profile, education, and family/friends pages. The approved portrait assets are committed under `assets/`. Anyone can view, copy, or index these details. The owner has explicitly chosen to publish the email, mobile number, broad location, and postal code currently in this file. Remove any such field immediately if it should no longer be public. Never include government identity numbers, bank account details, passwords, or friends' phone numbers. The profile UI should display a graceful placeholder when an image is missing. Editing the public JSON and refreshing the app updates the profile and education views without retraining TF-IDF.
 
-The public profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
+The public profile file drives the portfolio UI only. Project cards read case-study data and screenshot paths from this JSON; images render directly when present. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
 
 ## 14. Design status and release rule
 

@@ -1,0 +1,54 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "status": "Student",
+    "degree": "Your degree / specialization",
+    "institution": "Your institution",
+    "introduction": "A short introduction using information you are comfortable displaying.",
+    "skills": [
+      "Python",
+      "Machine Learning"
+    ],
+    "career_interests": [
+      "AI Engineer"
+    ]
+  },
+  "education": {
+    "degree": "Your degree",
+    "degree_description": "Your education description.",
+    "institution": "Your institution",
+    "institution_location": "City, State",
+    "school": {
+      "board": "Board",
+      "10th_percentage": 0,
+      "12th_percentage": 0
+    },
+    "semester_gpa": {
+      "1": 0,
+      "2": 0
+    },
+    "reported_cgpa": 0
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "location": "",
+    "postal_code": ""
+  },
+  "family": [
+    {
+      "relationship": "Father",
+      "name": "Display name"
+    },
+    {
+      "relationship": "Mother",
+      "name": "Display name"
+    }
+  ],
+  "friends": [
+    {
+      "name": "Friend display name",
+      "city": "City"
+    }
+  ]
+}

@@ -3,20 +3,30 @@
 **Design codename:** Nebula Neural — NIRESH Edition  
 **Product:** NIRESH Personal AI  
 **Target framework:** Streamlit  
-**Design status:** Specification / implementation target  
+**Design status:** Implemented Streamlit portfolio structure; continue verifying visual and responsive behavior in the browser  
 **Reference:** User-provided Nebula chatbot screenshot. This document describes an original interface inspired by its layout and interaction patterns; it does not reuse Nebula's brand, logo, model names, proprietary assets, or text.
 
 ---
 
 ## 1. Product experience
 
-NIRESH Personal AI should feel like a focused, premium personal AI workspace rather than a conventional analytics dashboard.
+The website is a company-facing personal portfolio with an optional AI assistant. The primary audience is recruiters, engineering managers and technical reviewers.
 
-The interface should prioritize three tasks:
+The home screen should answer four questions quickly: who Niresh is, what he builds, which technologies he has used, and where a reviewer can inspect or contact him.
 
-1. Start a new conversation or continue a recent one.
-2. Ask questions about the personal knowledge base and understand where answers came from.
-3. Navigate to structured portfolio information such as profile, education, projects, certifications, and model details.
+Primary portfolio navigation:
+
+1. Home and professional summary.
+2. About and profile.
+3. Skills.
+4. Projects.
+5. Experience.
+6. Education.
+7. Certifications.
+8. Achievements.
+9. Contact.
+
+The AI Assistant and AI Lab are supporting features, not the main portfolio landing page.
 
 The UI must accurately represent the backend. The baseline model is a local TF-IDF retrieval system. Do not label it as a generative LLM, imply live internet search, or display unsupported image/file/reasoning capabilities.
 
@@ -213,9 +223,9 @@ Error text should explain the next useful action without showing stack traces, l
 
 The chat-first interface should retain dedicated portfolio pages.
 
-### My Profile
+### Home and About
 
-- Display the owner's local portfolio portrait from `assets/profile.webp` when present.
+- Display the owner's public portfolio portrait from `assets/profile.webp` when present.
 - Display a compact circular avatar with a purple outline in the sidebar from `assets/profile_avatar.webp` when present.
 - Load public profile fields from the committed `data/public_profile.json`.
 - Verified short introduction.
@@ -362,7 +372,20 @@ This is a suggested organisation; do not refactor the application solely to matc
 - [ ] Automated tests pass.
 - [ ] The UI has been manually checked in the browser.
 
-## 12. Public profile file and photo assets
+## 12. Motion and performance
+
+Use subtle animations to make the interface feel considered, not distracting:
+
+- Fade-and-rise entrance for the main content region on navigation.
+- Small upward hover movement and border emphasis on cards.
+- Short hover transitions on primary buttons and project cards.
+- A restrained glow on the neural orb or primary accent.
+- Respect `prefers-reduced-motion: reduce`; disable non-essential motion when requested by the operating system.
+- Avoid scroll hijacking, auto-playing video, continuous decorative parallax, cursor-following effects, or animations that delay access to content.
+
+Animations should be CSS-driven and lightweight. Do not add a large animation dependency merely for hover effects.
+
+## 13. Public profile file and photo assets
 
 The public UI reads the following files from the repository:
 
@@ -376,10 +399,10 @@ The committed `data/public_profile.json` is public and is rendered in the profil
 
 The public profile file drives the portfolio UI only. It is separate from `dataset/personal_data.jsonl` and the fitted TF-IDF model. To make a fact available to chatbot retrieval, add an appropriate record to the private question-and-answer dataset and retrain the model. Never copy sensitive information into the chatbot dataset merely to make the UI display it.
 
-## 13. Design status and release rule
+## 14. Design status and release rule
 
 This document is the **design specification**. It does not prove that the design has been implemented.
 
 Move checklist items to completed only after implementation and testing. Add screenshots to the repository only after capturing the actual running application and checking that they contain no private personal information.
 
-The goal is a distinctive, polished, chat-first NIRESH Personal AI experience with transparent local retrieval—not a visual clone of another product.
+The goal is a professional, recruiter-friendly personal portfolio with a distinctive visual identity, restrained animation, project evidence and an optional transparent local retrieval assistant—not a visual clone of another product.

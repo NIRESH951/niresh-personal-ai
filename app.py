@@ -29,12 +29,16 @@ MODEL_PATH = ROOT / "models" / "niresh_personal_ai.joblib"
 DATA_PATH = ROOT / "dataset" / "personal_data.jsonl"
 METADATA_PATH = ROOT / "models" / "training_metadata.json"
 EVAL_PATH = ROOT / "models" / "evaluation_report.json"
+LOCAL_PROFILE_PATH = ROOT / "dataset" / "local_profile.json"
+PROFILE_IMAGE_PATH = ROOT / "assets" / "profile.webp"
+PROFILE_AVATAR_PATH = ROOT / "assets" / "profile_avatar.webp"
 
 NAV_PAGES = [
     "My Profile",
     "Education",
     "Projects",
     "Certifications",
+    "Family & Friends",
     "Settings",
     "Help & Updates",
 ]
@@ -463,6 +467,30 @@ def get_project_records() -> list[dict[str, Any]]:
     return [r for r in records if str(r["id"]).startswith("proj-")]
 
 
+
+def load_local_profile() -> dict[str, Any]:
+    """Load private, machine-local profile details; this file is git-ignored."""
+    data = read_json_safe(LOCAL_PROFILE_PATH)
+    return data if isinstance(data, dict) else {}
+
+
+local_profile = load_local_profile()
+profile_data = local_profile.get("profile", {})
+education_data = local_profile.get("education", {})
+contact_data = local_profile.get("contact", {})
+family_records = local_profile.get("family", [])
+friend_records = local_profile.get("friends", [])
+skills_data = profile_data.get("skills", []) if isinstance(profile_data, dict) else []
+career_interests = profile_data.get("career_interests", []) if isinstance(profile_data, dict) else []
+
+
+def display_value(value: Any, fallback: str) -> str:
+    """Return a safe, readable profile value without leaking missing/null values."""
+    if value is None or str(value).strip() == "":
+        return fallback
+    return str(value).strip()
+
+
 # ---------------------------------------------------------------------------
 # SESSION STATE MANAGEMENT (CONVERSATIONS & SETTINGS)
 # ---------------------------------------------------------------------------
@@ -569,6 +597,10 @@ with st.sidebar:
         """,
         unsafe_allow_html=True,
     )
+
+    if PROFILE_AVATAR_PATH.is_file():
+        st.image(str(PROFILE_AVATAR_PATH), width=76)
+        st.caption(display_value(profile_data.get("name") if isinstance(profile_data, dict) else None, "Niresh"))
 
     if st.button("+ New Chat", type="primary", width="stretch"):
         start_new_chat()
@@ -744,54 +776,88 @@ if st.session_state.active_view == "AI Chat":
 
 elif st.session_state.active_view == "My Profile":
     st.markdown('<div class="section-header">My Profile</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Verified personal introduction, technical skills, and career objectives</div>', unsafe_allow_html=True)
-
-    c1, c2, c3, c4 = st.columns(4)
-    with c1:
-        st.metric("Name", "Niresh")
-    with c2:
-        st.metric("Status", "Student / Fresher")
-    with c3:
-        st.metric("Degree", "B.E. CSE (AI & ML)")
-    with c4:
-        st.metric("Institution", "Kathir College of Engg.")
-
     st.markdown(
-        f"""
-        <div class="nebula-card">
-            <div class="nebula-card-title">Verified Introduction</div>
-            <div class="nebula-card-body">{answer_for("intro-001")}</div>
-        </div>
-        """,
+        '<div class="section-sub">Profile information is loaded from your private local profile file.</div>',
         unsafe_allow_html=True,
     )
 
-    col_left, col_right = st.columns(2)
-    with col_left:
-        skills = ["Python", "Streamlit", "RAG", "Ollama", "ChromaDB"]
-        badges = "".join(f'<span class="nebula-badge badge-purple">{s}</span>' for s in skills)
-        st.markdown(
-            f"""
-            <div class="nebula-card">
-                <div class="nebula-card-title">Technical Skills</div>
-                <div style="margin: 0.4rem 0 0.7rem 0;">{badges}</div>
-                <div class="nebula-card-body">{answer_for("skill-001")}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    with col_right:
-        st.markdown(
-            f"""
-            <div class="nebula-card">
-                <div class="nebula-card-title">Career Objectives</div>
-                <div class="nebula-card-body">{answer_for("goal-001")}</div>
-                <div class="nebula-card-body" style="margin-top: 0.5rem;">{answer_for("experience-001")}</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    profile_name = display_value(profile_data.get("name") if isinstance(profile_data, dict) else None, "Niresh")
+    profile_status = display_value(profile_data.get("status") if isinstance(profile_data, dict) else None, "CSE (AIML) Student")
+    profile_degree = display_value(
+        education_data.get("degree") if isinstance(education_data, dict) else None,
+        display_value(profile_data.get("degree") if isinstance(profile_data, dict) else None, "B.E. Computer Science and Engineering (AIML)"),
+    )
+    profile_institution = display_value(
+        education_data.get("institution") if isinstance(education_data, dict) else None,
+        display_value(profile_data.get("institution") if isinstance(profile_data, dict) else None, "Kathir College of Engineering"),
+    )
+    profile_location = display_value(
+        education_data.get("institution_location") if isinstance(education_data, dict) else None,
+        "Coimbatore, Tamil Nadu",
+    )
 
+    photo_col, details_col = st.columns([1, 3])
+    with photo_col:
+        if PROFILE_IMAGE_PATH.is_file():
+            st.image(str(PROFILE_IMAGE_PATH), width=220)
+        else:
+            st.info("Profile photo not found. Add assets/profile.webp.")
+    with details_col:
+        st.markdown(f"## {profile_name}")
+        st.write(profile_status)
+        st.write(profile_degree)
+        st.write(f"{profile_institution} · {profile_location}")
+        st.caption("Portfolio photo and profile details are loaded from local files, not from the public GitHub repository.")
+
+    st.divider()
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric("Name", profile_name)
+    with c2:
+        st.metric("Status", profile_status)
+    with c3:
+        st.metric("Degree", profile_degree)
+    with c4:
+        st.metric("Institution", profile_institution)
+
+    introduction = display_value(
+        profile_data.get("introduction") if isinstance(profile_data, dict) else None,
+        answer_for("intro-001", "Add an introduction to dataset/local_profile.json."),
+    )
+    st.markdown("### Introduction")
+    st.write(introduction)
+
+    left, right = st.columns(2)
+    with left:
+        st.markdown("### Technical Skills")
+        if isinstance(skills_data, list) and skills_data:
+            st.write(" · ".join(str(skill) for skill in skills_data))
+        else:
+            st.write(answer_for("skill-001", "Add skills to dataset/local_profile.json."))
+    with right:
+        st.markdown("### Career Interests")
+        if isinstance(career_interests, list) and career_interests:
+            for interest in career_interests:
+                st.write(f"- {interest}")
+        else:
+            st.write(answer_for("goal-001", "Add career interests to dataset/local_profile.json."))
+
+    with st.expander("Private contact and location details — local only"):
+        st.caption("This information is read from dataset/local_profile.json. Keep the file private and do not expose the app on a public network.")
+        has_contact = False
+        if isinstance(contact_data, dict):
+            for label, key in [
+                ("Email", "email"),
+                ("Phone", "phone"),
+                ("Location", "location"),
+                ("Postal code", "postal_code"),
+            ]:
+                value = contact_data.get(key)
+                if value:
+                    st.write(f"**{label}:** {value}")
+                    has_contact = True
+        if not has_contact:
+            st.info("No private contact details have been configured.")
 
 # ---------------------------------------------------------------------------
 # VIEW 3: EDUCATION
@@ -799,53 +865,112 @@ elif st.session_state.active_view == "My Profile":
 
 elif st.session_state.active_view == "Education":
     st.markdown('<div class="section-header">Education</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-sub">Verified school board percentages and semester-wise academic performance</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-sub">School results and semester performance loaded from your local profile file</div>', unsafe_allow_html=True)
 
-    st.markdown(
-        f"""
-        <div class="nebula-card">
-            <div class="nebula-card-title">Degree Program</div>
-            <div class="nebula-card-body">{answer_for("edu-001")}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    degree_description = display_value(
+        education_data.get("degree_description") if isinstance(education_data, dict) else None,
+        answer_for("edu-001", "Add degree details to dataset/local_profile.json."),
     )
+    st.markdown("### Degree Program")
+    st.write(degree_description)
+
+    school = education_data.get("school", {}) if isinstance(education_data, dict) else {}
+    school = school if isinstance(school, dict) else {}
+    school_board = display_value(school.get("board"), "State Board")
+    tenth = school.get("10th_percentage", 94)
+    twelfth = school.get("12th_percentage", 76)
+    semesters = education_data.get("semester_gpa", {"1": 7.89, "2": 7.56, "3": 8.60, "4": 7.89}) if isinstance(education_data, dict) else {"1": 7.89, "2": 7.56, "3": 8.60, "4": 7.89}
+    semesters = semesters if isinstance(semesters, dict) else {}
+    reported_cgpa = education_data.get("reported_cgpa", 8.02) if isinstance(education_data, dict) else 8.02
 
     m1, m2, m3 = st.columns(3)
     with m1:
-        st.metric("10th (State Board)", "94%")
+        st.metric(f"10th ({school_board})", f"{tenth}%")
     with m2:
-        st.metric("12th (State Board)", "76%")
+        st.metric(f"12th ({school_board})", f"{twelfth}%")
     with m3:
-        st.metric("Reported CGPA", "8.02")
+        st.metric("Reported CGPA", str(reported_cgpa))
 
-    g1, g2, g3, g4 = st.columns(4)
-    with g1:
-        st.metric("Semester 1", "7.89")
-    with g2:
-        st.metric("Semester 2", "7.56")
-    with g3:
-        st.metric("Semester 3", "8.60")
-    with g4:
-        st.metric("Semester 4", "7.89")
+    semester_keys = ["1", "2", "3", "4"]
+    semester_cols = st.columns(4)
+    for idx, semester_key in enumerate(semester_keys):
+        with semester_cols[idx]:
+            score = semesters.get(semester_key, "Not recorded")
+            st.metric(f"Semester {semester_key}", str(score))
 
+    milestone_names = [
+        f"10th Standard ({school_board})",
+        f"12th Standard ({school_board})",
+        "Semester 1",
+        "Semester 2",
+        "Semester 3",
+        "Semester 4",
+        "Reported CGPA",
+    ]
+    milestone_scores = [
+        f"{tenth}%",
+        f"{twelfth}%",
+        str(semesters.get("1", "Not recorded")),
+        str(semesters.get("2", "Not recorded")),
+        str(semesters.get("3", "Not recorded")),
+        str(semesters.get("4", "Not recorded")),
+        str(reported_cgpa),
+    ]
     st.dataframe(
-        {
-            "Academic Milestone": [
-                "10th Standard (State Board)",
-                "12th Standard (State Board)",
-                "Semester 1",
-                "Semester 2",
-                "Semester 3",
-                "Semester 4",
-                "Reported CGPA",
-            ],
-            "Score": ["94%", "76%", "7.89", "7.56", "8.60", "7.89", "8.02"],
-        },
+        {"Academic Milestone": milestone_names, "Score": milestone_scores},
         hide_index=True,
         width="stretch",
     )
 
+# ---------------------------------------------------------------------------
+# VIEW 3A: FAMILY & FRIENDS (PRIVATE LOCAL DATA)
+# ---------------------------------------------------------------------------
+
+elif st.session_state.active_view == "Family & Friends":
+    st.markdown('<div class="section-header">Family & Friends</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="section-sub">Private local-only details. This information is not part of the public GitHub repository.</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.warning(
+        "This page reads dataset/local_profile.json. Keep that file private and run the app on your own computer only. "
+        "Do not store Aadhaar numbers, bank details, passwords, or other people's phone numbers."
+    )
+
+    family_items = family_records if isinstance(family_records, list) else []
+    friends_items = friend_records if isinstance(friend_records, list) else []
+
+    st.markdown("### Family")
+    if family_items:
+        family_cols = st.columns(min(2, len(family_items)))
+        for idx, member in enumerate(family_items):
+            if not isinstance(member, dict):
+                continue
+            with family_cols[idx % len(family_cols)]:
+                st.markdown(f"**{display_value(member.get('relationship'), 'Family member')}**")
+                st.write(display_value(member.get("name"), "Name not configured"))
+    else:
+        st.info("No family details configured in the private local profile.")
+
+    st.markdown("### Friends")
+    if friends_items:
+        friend_cols = st.columns(2)
+        for idx, friend in enumerate(friends_items):
+            if not isinstance(friend, dict):
+                continue
+            with friend_cols[idx % 2]:
+                st.markdown(f"**{display_value(friend.get('name'), 'Friend')}**")
+                if friend.get("degree"):
+                    st.write(friend["degree"])
+                if friend.get("institution"):
+                    st.write(friend["institution"])
+                if friend.get("city"):
+                    st.caption(friend["city"])
+    else:
+        st.info("No friend details configured in the private local profile.")
+
+    st.caption("Only names and non-sensitive profile details are supported. Do not store or display friends' phone numbers without their explicit consent.")
 
 # ---------------------------------------------------------------------------
 # VIEW 4: PROJECTS

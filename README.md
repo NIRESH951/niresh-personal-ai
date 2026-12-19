@@ -126,24 +126,23 @@ python -m streamlit run app.py
 
 Open `http://localhost:8501` in a browser. The commands above apply once the corresponding source files and local data are present.
 
-## Private local profile and portrait
+## Public portfolio profile and portrait
 
-The Profile, Education, and Family & Friends views can read a separate machine-local configuration file:
+The public Profile, Education, and Family & Friends views read the committed file:
 
 ```text
-dataset/local_profile.json
+data/public_profile.json
 assets/profile.webp
 assets/profile_avatar.webp
 ```
 
-- Create `dataset/local_profile.json` on your own computer using your own data.
-- The public portfolio portrait files belong in `assets/profile.webp` and `assets/profile_avatar.webp`. Commit these assets only after confirming you want the photograph publicly downloadable.
-- The public profile JSON contains only reviewed portfolio information; it excludes Aadhaar, bank details, personal phone numbers, and postal code.
-- Do not add private identifiers, bank details, or third-party phone numbers to public files.
-- The example file `dataset/local_profile.example.json` documents the supported structure with placeholder values only.
-- The local profile updates the portfolio UI; it is separate from the TF-IDF chatbot knowledge base. The chatbot will not automatically answer from this file.
+The public JSON contains the profile, degree, college, school/semester results, owner-provided contact details, parent display names, and friend display names/general city where supplied. This information is deliberately visible in the public repository and on the public portfolio. Anyone can copy it.
 
-If you edit the JSON while Streamlit is running, refresh the page or restart the app to reload the profile data.
+The portrait files are intended to be public portfolio assets once added to `assets/` and committed. The private Q&A dataset and fitted model remain excluded.
+
+**Never add Aadhaar numbers, bank account numbers, passwords, API keys, or friends' private phone numbers.** The owner's contact number is published only because the owner explicitly requested it. Remove it from `data/public_profile.json` if this changes.
+
+A separate `dataset/local_profile.json` may be used for unshared local notes, but it must remain git-ignored and is not read by the public portfolio pages.
 
 ## Knowledge-base record format
 

@@ -832,6 +832,8 @@ if st.session_state.active_view == "Home":
         ("Education", "Academic history and results"),
         ("Certifications", "Courses and credentials"),
         ("Achievements", "Hackathons and extracurricular highlights"),
+        ("Resume", "Download the ATS-friendly PDF resume"),
+        ("Contact", "Professional enquiries and collaboration"),
         ("AI Assistant", "Try the local personal knowledge assistant"),
     ]
     exp_cols = st.columns(3)
@@ -1182,9 +1184,15 @@ elif st.session_state.active_view == "Projects":
     st.markdown('<div class="section-sub">Problem, approach, architecture, implementation work and evidence for each project. Status labels distinguish deployed work from prototypes.</div>', unsafe_allow_html=True)
 
     if isinstance(portfolio_projects, list) and portfolio_projects:
-        for idx, project in enumerate(portfolio_projects):
-            if not isinstance(project, dict):
-                continue
+        ordered_projects = sorted(
+            [item for item in portfolio_projects if isinstance(item, dict)],
+            key=lambda item: (not bool(item.get("featured")), str(item.get("name", "")).lower()),
+        )
+        st.markdown(
+            f'<div class="nebula-badge badge-purple">{len(ordered_projects)} PROJECTS · CASE STUDIES</div>',
+            unsafe_allow_html=True,
+        )
+        for idx, project in enumerate(ordered_projects):
             case = project.get("case_study", {})
             case = case if isinstance(case, dict) else {}
             with st.container(border=True):
@@ -1194,6 +1202,8 @@ elif st.session_state.active_view == "Projects":
                     if project.get("tagline"):
                         st.markdown(f"**{project['tagline']}**")
                 with head_right:
+                    if project.get("featured"):
+                        st.markdown('<span class="nebula-badge badge-purple">FEATURED</span>', unsafe_allow_html=True)
                     st.caption(display_value(project.get("status"), "Status not specified"))
                 st.caption(display_value(project.get("category"), "Portfolio project"))
                 if project.get("description"):
@@ -1202,6 +1212,20 @@ elif st.session_state.active_view == "Projects":
                 stack = project.get("stack", [])
                 if isinstance(stack, list) and stack:
                     st.markdown(" ".join([f'<span class="nebula-badge badge-purple">{x}</span>' for x in stack]), unsafe_allow_html=True)
+
+                screenshots = case.get("screenshots", [])
+                valid_screenshots = []
+                for shot in screenshots if isinstance(screenshots, list) else []:
+                    if not isinstance(shot, dict):
+                        continue
+                    image_path = ROOT / str(shot.get("path", ""))
+                    if image_path.is_file():
+                        valid_screenshots.append((image_path, shot.get("caption", "Project screenshot")))
+                if valid_screenshots:
+                    image_cols = st.columns(min(3, len(valid_screenshots)))
+                    for shot_idx, (image_path, caption) in enumerate(valid_screenshots[:3]):
+                        with image_cols[shot_idx % len(image_cols)]:
+                            st.image(str(image_path), caption=caption, width="stretch")
 
                 overview_left, overview_right = st.columns(2)
                 with overview_left:
@@ -1213,25 +1237,10 @@ elif st.session_state.active_view == "Projects":
                         st.markdown("**Approach**")
                         st.write(case["approach"])
 
-                screenshots = case.get("screenshots", [])
-                valid_screenshots = []
-                for shot in screenshots if isinstance(screenshots, list) else []:
-                    if not isinstance(shot, dict):
-                        continue
-                    image_path = ROOT / str(shot.get("path", ""))
-                    if image_path.is_file():
-                        valid_screenshots.append((image_path, shot.get("caption", "Project screenshot")))
-                if valid_screenshots:
-                    with st.expander(f"View project screenshots ({len(valid_screenshots)})", expanded=False):
-                        image_cols = st.columns(min(3, len(valid_screenshots)))
-                        for shot_idx, (image_path, caption) in enumerate(valid_screenshots):
-                            with image_cols[shot_idx % len(image_cols)]:
-                                st.image(str(image_path), caption=caption, width="stretch")
-
-                with st.expander("Full case study", expanded=False):
+                with st.expander("Full case study: architecture, contribution and verification", expanded=False):
                     for label, key in [
                         ("Architecture", "architecture"),
-                        ("Project work", "project_work"),
+                        ("My project work", "project_work"),
                     ]:
                         values = case.get(key, [])
                         if values:

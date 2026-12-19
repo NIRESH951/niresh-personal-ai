@@ -57,7 +57,9 @@
   "friends": [
     {
       "name": "Siva",
-      "city": "Tiruppur"
+      "city": "Tiruppur",
+      "degree": "CSE (AIML) Student",
+      "institution": "Kathir College of Engineering"
     },
     {
       "name": "Kavin"
@@ -72,7 +74,8 @@
       "General location",
       "Postal code",
       "Family display names",
-      "Friend display names and city where provided"
+      "Friend display names and city where provided",
+      "Friend education details provided for display"
     ],
     "omitted": [
       "Aadhaar number",

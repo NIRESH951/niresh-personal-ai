@@ -2,7 +2,7 @@
 
 A local personal-knowledge assistant and digital portfolio concept built around Python, Streamlit, and a custom TF-IDF retrieval model.
 
-> **Project status:** The repository includes the Streamlit application source, model utilities, tests, and project documentation. The actual Q&A dataset and fitted model remain local. The reviewed public portfolio profile and approved portrait assets can be committed. Some profile UI sections load from a machine-local `dataset/local_profile.json` file.
+> **Project status:** The public repository contains the Streamlit application, model utilities, tests, public portfolio profile, optimized portrait assets, and project documentation. The private Q&A dataset, evaluation questions, and fitted model remain local. The Profile, Education, and Family & Friends pages read `data/public_profile.json` from the repository.
 
 ## Overview
 
@@ -138,9 +138,9 @@ assets/profile_avatar.webp
 
 The public JSON contains the profile, degree, college, school/semester results, owner-provided contact details, parent display names, and friend display names/general city where supplied. This information is deliberately visible in the public repository and on the public portfolio. Anyone can copy it.
 
-The portrait files are intended to be public portfolio assets once added to `assets/` and committed. The private Q&A dataset and fitted model remain excluded.
+The portrait files are committed in `assets/` and are publicly downloadable. The private Q&A dataset and fitted model remain excluded.
 
-**Never add Aadhaar numbers, bank account numbers, passwords, API keys, or friends' private phone numbers.** The owner's contact number is published only because the owner explicitly requested it. Remove it from `data/public_profile.json` if this changes.
+**Never add Aadhaar numbers, bank account numbers, passwords, API keys, or friends' private phone numbers.** The owner's email, mobile number, general location, and PIN code are published because the owner explicitly requested public visibility. Anyone can copy, index, or contact these details. Remove any field from `data/public_profile.json` if you no longer want it public. Family and friend display names are also public; do not add third-party contact numbers without their consent.
 
 A separate `dataset/local_profile.json` may be used for unshared local notes, but it must remain git-ignored and is not read by the public portfolio pages.
 
@@ -159,6 +159,7 @@ Use stable unique IDs, multiple natural phrasings, factual concise answers, and 
 This project is intended to process personal information locally. Do not commit:
 
 - The real `dataset/personal_data.jsonl`.
+- Aadhaar numbers, bank account details, passwords, API keys, or friends' private phone numbers.
 - Fitted model artifacts such as `models/*.joblib`, `*.pkl`, or `*.pickle`.
 - Local training metadata if it contains personal or machine-specific information.
 - Virtual environments, backups, exported ZIP files, logs, or secrets.

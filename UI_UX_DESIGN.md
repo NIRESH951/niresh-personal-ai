@@ -216,7 +216,7 @@ The chat-first interface should retain dedicated portfolio pages.
 ### My Profile
 
 - Display the owner's local portfolio portrait from `assets/profile.webp` when present.
-- Display a compact circular avatar in the sidebar from `assets/profile_avatar.webp` when present.
+- Display a compact circular avatar with a purple outline in the sidebar from `assets/profile_avatar.webp` when present.
 - Load public profile fields from the committed `data/public_profile.json`.
 - Verified short introduction.
 - Technical skills as simple chips or grouped lists.
@@ -239,7 +239,7 @@ The chat-first interface should retain dedicated portfolio pages.
 ### Family & Friends (public portfolio)
 
 - Show family relationships and names from the committed public portfolio profile file.
-- Show only friend display information (such as name, city, degree, or institution) that is appropriate to share and has been provided with their permission.
+- Show only friend display information (such as name, city, degree, or institution) after the friend has agreed to have those details included in the public portfolio.
 - Do not display government IDs, bank details, passwords, or third-party phone numbers.
 - This page is public when the Streamlit application is deployed publicly; make sure each displayed person has agreed to the disclosure.
 

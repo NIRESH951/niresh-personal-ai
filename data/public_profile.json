@@ -152,20 +152,20 @@
         "Live Demo": "https://skillpath-mauve.vercel.app/#/profile"
       },
       "case_study": {
-        "problem": "Learners often do not know which skills they are missing for a target role. Generic course sequences repeat topics they already know, while self-ratings alone do not prove mastery.",
-        "approach": "Compare a learner profile with target-career requirements, credit transferable knowledge, order learning by prerequisites, adapt pacing to weekly study time and verify progress with assessments. The plan can be recalculated as the learner progresses or tests out of a skill.",
+        "problem": "Learners may not know which skills they lack for a target role. Generic course sequences repeat topics already understood, and self-ratings alone do not establish mastery.",
+        "approach": "Compare a learner profile against target-career requirements, credit transferable knowledge, order learning by prerequisites, adapt pacing to weekly study time and verify progress with assessments. Recalculate the roadmap as progress changes.",
         "architecture": [
-          "React and TypeScript browser application.",
-          "Six deterministic specialist agents exchange typed JSON through an orchestrator; the agents are simulated workflow components, not six separate LLM calls.",
+          "React and TypeScript browser application built with Vite.",
+          "Six deterministic specialist agents exchange typed JSON through an orchestrator; these are browser-side workflow components, not six independent LLM calls.",
           "Learner state is persisted in browser local storage.",
-          "The optional AI Mentor is a separate server-side Claude integration exposed through a Vercel API route with request validation and streamed responses."
+          "The optional AI Mentor is a separate server-side Claude integration exposed through a Vercel API route with validation and streaming."
         ],
         "project_work": [
-          "Built the browser-based career-guidance experience and the skill-gap-to-roadmap workflow.",
+          "Built the browser-based career-guidance experience and skill-gap-to-roadmap workflow.",
           "Integrated learner profile inputs, target-role comparison, adaptive roadmap, progress and assessment views.",
           "Connected the optional AI Mentor through a server-side API so the Anthropic key is not exposed to the browser."
         ],
-        "verification": "The repository includes type-check, lint, unit/integration, production build, end-to-end, accessibility and responsive test scripts. Its README explains the readiness calculation and agent architecture.",
+        "verification": "The repository includes type checking, lint, unit/integration tests, production build, end-to-end, accessibility and responsive test scripts. Its README documents the readiness formula and agent architecture.",
         "screenshots": [
           {
             "path": "assets/projects/skillpath-dashboard.png",
@@ -180,7 +180,7 @@
             "caption": "Agent activity and orchestration"
           }
         ],
-        "public_evidence": "Source repository and deployed demo are linked below."
+        "public_evidence": "Public source repository and deployed demo are linked below."
       }
     },
     {
@@ -201,22 +201,22 @@
         "GitHub Repository": "https://github.com/NIRESH951/weatheragent"
       },
       "case_study": {
-        "problem": "Weather, air-quality and current-news information is spread across separate sources. The project aims to consolidate the information into a scheduled briefing.",
-        "approach": "Fetch forecast and air-quality data, collect current news from publisher RSS feeds, clean and deduplicate article text, create concise summaries, then prepare an email briefing.",
+        "problem": "Weather, air-quality and current-news information is spread across different sources. This project consolidates it into a scheduled briefing.",
+        "approach": "Fetch forecast and air-quality data, collect current news from publisher RSS feeds, clean and deduplicate article text, summarize content and prepare an email briefing.",
         "architecture": [
           "Open-Meteo forecast and air-quality endpoints provide weather data.",
-          "RSS feeds from publishers provide international and Indian news items.",
+          "Publisher RSS feeds provide international and Indian news items.",
           "Python parsing and text-normalization helpers remove boilerplate, repeated sentences and low-value content.",
           "Gmail SMTP sends the briefing; GitHub Actions supports scheduled and manual workflow execution."
         ],
         "project_work": [
-          "Implemented the Python data collection, parsing, summarization and email workflow in the public repository.",
+          "Implemented the Python collection, parsing, summarization and email workflow in the public repository.",
           "Configured GitHub Actions for scheduled execution and secret-based email credentials.",
-          "Kept API and email credentials in environment variables / repository secrets rather than source code."
+          "Kept credentials in environment variables and repository secrets rather than source code."
         ],
-        "verification": "The public repository includes the main Python workflow and a GitHub Actions workflow configured for a daily 06:30 IST briefing, with a manual dispatch option.",
+        "verification": "The public repository includes the main Python workflow and a GitHub Actions schedule configured for a daily 06:30 IST briefing with manual dispatch. External mail delivery was not independently verified here.",
         "screenshots": [],
-        "public_evidence": "The public repository is available; no live dashboard screenshot is claimed."
+        "public_evidence": "Public source repository."
       }
     },
     {
@@ -235,20 +235,20 @@
       ],
       "links": {},
       "case_study": {
-        "problem": "People evaluating online internships, job offers and other opportunities may struggle to spot inconsistent details or suspicious signals before sharing information.",
-        "approach": "A hackathon prototype concept that extracts text using OCR, examines opportunity details with a locally run Llama 3.2 model, and surfaces explainable trust signals through Opportunity DNA and a Trust Integrity Score.",
+        "problem": "People evaluating online internships, jobs and other opportunities may struggle to spot inconsistent details or suspicious signals.",
+        "approach": "A hackathon prototype concept that extracts opportunity information using OCR, inspects it with a locally run Llama 3.2 model, and communicates signals through Opportunity DNA and a Trust Integrity Score.",
         "architecture": [
-          "Opportunity information and screenshots are the proposed inputs.",
-          "OCR-assisted extraction turns image or document content into text for inspection.",
+          "Opportunity screenshots or documents are intended inputs.",
+          "OCR-assisted extraction converts image content into text for review.",
           "Llama 3.2 runs locally through Ollama in the prototype concept.",
-          "Opportunity DNA and a Trust Integrity Score summarize signals for human review; they are not a guarantee that an offer is genuine."
+          "Opportunity DNA and the Trust Integrity Score summarize signals for human review; they do not guarantee that an offer is genuine."
         ],
         "project_work": [
-          "Contributed to the ScamShield team prototype and its trust-assessment concept.",
-          "Helped shape the Opportunity DNA and Trust Integrity Score ideas for communicating risk signals.",
+          "Contributed to the ScamShield hackathon prototype and trust-assessment concept.",
+          "Helped shape the Opportunity DNA and Trust Integrity Score ideas for explaining risk signals.",
           "Presented the project at KAHE Hackspora 2.0; the team achieved runner-up in Round 1."
         ],
-        "verification": "Hackathon result recorded in the portfolio. A public source repository or reproducible demo has not been supplied, so this is clearly labelled as a prototype.",
+        "verification": "Hackathon outcome is recorded in the portfolio. A public source repository, reproducible demo or measured detection result has not been supplied, so this remains labelled as a prototype.",
         "screenshots": [],
         "public_evidence": "KAHE Hackspora 2.0 — Round 1 runner-up."
       }
@@ -268,22 +268,22 @@
       ],
       "links": {},
       "case_study": {
-        "problem": "Road potholes and cracks need to be identified and prioritized so maintenance teams can direct attention to the most urgent locations.",
-        "approach": "A road-monitoring concept combining visual damage detection, severity categories, GPS tagging and a Road Priority Score.",
+        "problem": "Road maintenance teams need more than a list of pothole detections: severity, location, history and human-impact context help prioritize repairs.",
+        "approach": "A full-stack road-intelligence system that visualizes defects in a 3D demo city with a 2D fallback, scores defects using a transparent Road Priority Score, tracks inspection coverage and repair evidence.",
         "architecture": [
-          "Road images or video frames are the proposed computer-vision input.",
-          "Object-detection / visual classification identifies potholes and cracks.",
-          "Detected damage is categorized from low to critical severity.",
-          "GPS location and severity feed a Road Priority Score to support repair prioritization."
+          "React frontend with Three.js / React Three Fiber for the interactive 3D city and a 2D dashboard fallback.",
+          "FastAPI backend exposes city, segment, defect, inspection, repair and detection endpoints.",
+          "YOLO-based detection is pluggable; trained weights must be supplied separately.",
+          "Road Priority Score combines damage, traffic, vulnerability, recurrence and weather factors. Model confidence and repair priority are separate values."
         ],
         "project_work": [
-          "Developed the road-damage detection project concept for VIT Vellore Sensora 2.0.",
-          "Defined the severity classification and location-aware priority workflow.",
-          "Presented the idea as a smart-community road-maintenance solution."
+          "Built the RoadIQ project as a smart-community road-maintenance prototype.",
+          "Implemented a visual workflow for damage reports, severity bands, road context, inspection gaps and repair verification.",
+          "Defined an RPS formula and plain-language factor explanations to support prioritization."
         ],
-        "verification": "Participation at VIT Vellore Sensora 2.0 is recorded. No public source repository or measured detection accuracy has been supplied.",
+        "verification": "The repository includes a fictional demo city and clearly labelled demo records and illustrations. It does not include trained model weights or measured real-world detector accuracy. README reports 17 backend tests and 8 frontend Road Memory/coverage tests; detector flow was tested with a stand-in, not real weights.",
         "screenshots": [],
-        "public_evidence": "VIT Vellore Sensora 2.0 project participation."
+        "public_evidence": "Public source repository with documented demo-data and model limitations."
       }
     },
     {
@@ -301,22 +301,22 @@
       ],
       "links": {},
       "case_study": {
-        "problem": "Students often need to review long PDFs and academic reading material, making it difficult to find the important information quickly.",
-        "approach": "Extract PDF text, clean and structure the content, then generate concise study-focused summaries using NLP and transformer-based summarization.",
+        "problem": "Students often need to review long PDFs and academic reading material, making it difficult to locate important information quickly.",
+        "approach": "Extract PDF text, clean and structure content, then generate concise study-focused summaries using NLP and transformer-based summarization.",
         "architecture": [
-          "PDF ingestion and text extraction using Python PDF-processing tools.",
+          "Python PDF ingestion and text extraction.",
           "Text normalization and section preparation before summarization.",
           "NLP and transformer-based summarization experiments, including BART-style summarization.",
-          "Retrieval and vector-store approaches were explored as extensions rather than claimed as a verified production feature."
+          "Retrieval and vector-store approaches were explored as extensions rather than claimed as verified production features."
         ],
         "project_work": [
-          "Developed the document-summarization concept around making study material easier to review.",
-          "Worked on PDF text extraction and NLP summarization flow.",
-          "Focused the output on concise, study-oriented summaries rather than generic document rewriting."
+          "Developed the document-summarization project around making study material easier to review.",
+          "Worked on PDF extraction and NLP summarization flow.",
+          "Focused output on concise, study-oriented summaries."
         ],
-        "verification": "Recorded as an academic NLP project. A public repository, final benchmark or deployed demo has not been supplied.",
+        "verification": "Recorded as an academic NLP project. A public source repository, final benchmark or deployed demo has not been supplied.",
         "screenshots": [],
-        "public_evidence": "No public source repository or measured summary-quality result is currently linked."
+        "public_evidence": "Academic project; no public repository or measured summary-quality result currently linked."
       }
     },
     {
@@ -336,22 +336,23 @@
       ],
       "links": {},
       "case_study": {
-        "problem": "A general chatbot may answer from stale or unrelated knowledge instead of grounding responses in the user's uploaded documents or current sources.",
-        "approach": "A document-aware assistant prototype that ingests files, retrieves relevant passages, generates a grounded response and routes current-information questions to live search.",
+        "problem": "A general chatbot can answer from stale or unrelated knowledge instead of grounding responses in uploaded documents or current sources.",
+        "approach": "A Streamlit AI workspace that combines Groq chat, document RAG, live web search, context-window management, browser voice and image understanding.",
         "architecture": [
-          "Streamlit interface for document upload and chat.",
-          "PDF/text extraction, chunking and retrieval over uploaded content.",
-          "Prototype experiments with local Ollama models and hosted Groq inference.",
-          "Tavily live search for questions that require up-to-date information."
+          "Streamlit interface with model selection, context monitoring and chat export.",
+          "PDF, DOCX and TXT ingestion, chunking, Ollama embeddings and persistent ChromaDB similarity retrieval.",
+          "Groq chat and vision models generate answers; retrieved document passages are passed as context.",
+          "Tavily is the preferred live-search provider with DDGS fallback; time-sensitive web results bypass old document retrieval.",
+          "Browser voice input and text-to-speech; optional Cloudflare image generation."
         ],
         "project_work": [
-          "Built and iterated on the document-upload and retrieval chatbot workflow.",
-          "Worked on combining the chatbot UI with document RAG and a live-search path.",
-          "Debugged retrieval routing and deployment configuration during the prototype."
+          "Combined a Groq chatbot interface with document-upload RAG and live web search.",
+          "Implemented document parsing, embedding/retrieval flow and source display for retrieved content.",
+          "Worked on current-question routing, context trimming, voice controls and image-question support."
         ],
-        "verification": "Recorded as a prototype under iterative development. No public repository or stable public demo is currently linked.",
+        "verification": "The public repository contains tests for configuration, context handling, intent routing, RAG, URL intelligence, vision and voice features. A passing test run or hosted production deployment is not claimed here. Public deployment needs API-key configuration, user isolation and upload controls.",
         "screenshots": [],
-        "public_evidence": "Prototype; no external performance metrics claimed."
+        "public_evidence": "Public repository: ATLAS-AI-Live-Lookup."
       }
     },
     {
@@ -371,21 +372,36 @@
       ],
       "links": {},
       "case_study": {
-        "problem": "Students need a consistent way to identify weak topics, plan revision and understand how prepared they are for assessments.",
-        "approach": "A student learning workspace concept bringing adaptive study, weak-topic detection, revision planning, progress analytics, readiness tracking and focus support into one application.",
+        "problem": "Students need an ongoing system to identify weak topics, plan revision, organize study time and understand exam readiness rather than using a static timetable.",
+        "approach": "A full-stack study planner that adapts schedules, identifies weak topics from assessments, applies spaced repetition, estimates readiness, tracks focus sessions and displays analytics.",
         "architecture": [
-          "React, TypeScript and Tailwind CSS for the user interface.",
-          "Java / Maven application layer and MySQL for structured persistence.",
-          "Study workflows cover weak areas, adaptive revision, analytics, readiness and focus sessions."
+          "React 19, TypeScript, Vite and Tailwind frontend.",
+          "Java 25 and Spring Boot backend organized as a modular monolith with Spring Security, Spring MVC and Spring Data JPA.",
+          "MySQL 8.4 persistence with Flyway-managed schema and 14 application tables.",
+          "Session-cookie authentication and CSRF protection for write requests.",
+          "Algorithms include weighted study priority, SM-2 revision scheduling, topic mastery and exam-readiness calculations."
         ],
         "project_work": [
-          "Designed the academic software project around a student study workflow.",
-          "Worked with a Java, MySQL and React-based application stack.",
-          "Defined modules for revision, weak-topic tracking, analytics and readiness."
+          "Built the student study-planning experience across dashboard, timetable, weak-topic, revision, readiness, focus and analytics modules.",
+          "Integrated frontend workflows with the Java API and MySQL persistence.",
+          "Added automated tests for scheduling, mastery, readiness, spaced repetition and frontend behavior."
         ],
-        "verification": "Recorded as an academic software project. A public repository or production deployment has not been supplied.",
-        "screenshots": [],
-        "public_evidence": "No public source repository or deployment link is currently linked."
+        "verification": "Repository README states the source is complete locally and not deployed. It reports 87/87 algorithm tests and 15/15 frontend Vitest tests passing in its verification environment; the full Maven test suite was not run there because Maven Central access was blocked.",
+        "screenshots": [
+          {
+            "path": "assets/projects/smartstudy-dashboard.png",
+            "caption": "SmartStudy student dashboard"
+          },
+          {
+            "path": "assets/projects/smartstudy-planner.png",
+            "caption": "Adaptive study planner"
+          },
+          {
+            "path": "assets/projects/smartstudy-analytics.png",
+            "caption": "Study analytics"
+          }
+        ],
+        "public_evidence": "Public source repository with implementation details and verification notes."
       }
     },
     {

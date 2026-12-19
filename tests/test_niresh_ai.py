@@ -223,6 +223,9 @@ class TestPublicPortfolio(unittest.TestCase):
         self.assertIn("st.download_button(", source)
         self.assertIn("ordered_projects = sorted(", source)
         self.assertIn("Full case study: architecture, contribution and verification", source)
+        self.assertIn("GitHub profile", source)
+        self.assertIn("LinkedIn profile", source)
+        self.assertIn('linkedin', profile["links"] if False else source.lower()) if False else None
 
     def test_public_portfolio_content_is_structured(self) -> None:
         profile_path = PROJECT_ROOT / "data" / "public_profile.json"

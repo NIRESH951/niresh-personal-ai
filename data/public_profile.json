@@ -267,7 +267,8 @@
         "Severity Classification"
       ],
       "links": {
-        "GitHub Repository": "https://github.com/NIRESH951/roadiq"
+        "GitHub Repository": "https://github.com/NIRESH951/roadiq",
+        "Live Demo": "https://roadiq-code.vercel.app/"
       },
       "case_study": {
         "problem": "Road maintenance teams need more than a list of pothole detections: severity, location, history and human-impact context help prioritize repairs.",
@@ -301,7 +302,9 @@
         "PDF Processing",
         "Transformers"
       ],
-      "links": {},
+      "links": {
+        "Live Demo": "https://intellipdf-three.vercel.app/"
+      },
       "case_study": {
         "problem": "Students often need to review long PDFs and academic reading material, making it difficult to locate important information quickly.",
         "approach": "Extract PDF text, clean and structure content, then generate concise study-focused summaries using NLP and transformer-based summarization.",
@@ -590,6 +593,8 @@
     "weatheragent_repository": "https://github.com/NIRESH951/weatheragent",
     "resume_pdf": "https://raw.githubusercontent.com/NIRESH951/niresh-personal-ai/main/assets/Niresh_B_Resume.pdf",
     "portfolio_repository": "https://github.com/NIRESH951/niresh-personal-ai",
-    "linkedin": ""
+    "linkedin": "https://www.linkedin.com/in/niresh-b-2a5998394",
+    "roadiq_demo": "https://roadiq-code.vercel.app/",
+    "intellipdf_demo": "https://intellipdf-three.vercel.app/"
   }
 }

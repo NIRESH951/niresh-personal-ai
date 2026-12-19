@@ -420,74 +420,128 @@ footer {{
     border-radius: 12px !important;
 }}
 
-/* Professional portfolio motion: restrained, fast and accessible */
-@keyframes portfolioEnter {{
-    from {{ opacity: 0; transform: translateY(14px); }}
-    to {{ opacity: 1; transform: translateY(0); }}
-}}
+/* NEBULA SIGNAL FLOW — visible, restrained portfolio motion */
+@keyframes nebulaDrift {
+    0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+    50%  { transform: translate3d(1.5%, 1%, 0) scale(1.035); }
+    100% { transform: translate3d(-0.5%, 1.5%, 0) scale(1.015); }
+}
+@keyframes heroReveal {
+    from { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(3px); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes portraitReveal {
+    from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.975); clip-path: inset(12% 0 0 0 round 18px); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0 0 0 0 round 18px); }
+}
+@keyframes buttonReveal {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes cardReveal {
+    from { opacity: 0; transform: translate3d(0, 16px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 
-@keyframes portfolioGlow {{
-    0%, 100% {{ box-shadow: 0 0 0 rgba(184, 138, 255, 0); }}
-    50% {{ box-shadow: 0 0 28px rgba(113, 54, 202, 0.16); }}
-}}
+/* Slow ambient color field behind the page; content stays above it. */
+.stApp {
+    position: relative;
+    isolation: isolate;
+}
+.stApp::before {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 18% 22%, rgba(113, 54, 202, .16), transparent 34%),
+        radial-gradient(ellipse at 82% 38%, rgba(60, 95, 190, .10), transparent 32%),
+        radial-gradient(ellipse at 58% 88%, rgba(184, 138, 255, .08), transparent 36%);
+    animation: nebulaDrift 24s ease-in-out infinite alternate;
+}
+.block-container {
+    position: relative;
+    animation: heroReveal 720ms cubic-bezier(.2,.72,.2,1) both;
+}
 
-.block-container {{
-    animation: portfolioEnter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}}
+/* Hero text enters in a deliberate sequence. */
+.hero-badge {
+    display: inline-block;
+    animation: heroReveal 680ms cubic-bezier(.2,.72,.2,1) 80ms both;
+}
+.hero-title {
+    animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 190ms both;
+}
+.hero-role {
+    animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 320ms both;
+}
+.hero-description {
+    animation: heroReveal 760ms cubic-bezier(.2,.72,.2,1) 450ms both;
+}
 
-[data-testid="stVerticalBlockBorderWrapper"] {{
-    border-color: rgba(128, 111, 170, 0.27) !important;
-    background: linear-gradient(145deg, rgba(25, 25, 48, 0.92), rgba(14, 17, 34, 0.88));
-    border-radius: 18px !important;
-    transition: transform 190ms ease, border-color 190ms ease, box-shadow 190ms ease;
-}}
+/* Portrait and project evidence reveal softly after the hero copy. */
+.block-container [data-testid="stImage"] img {
+    animation: portraitReveal 900ms cubic-bezier(.2,.72,.2,1) 420ms both;
+    transition: transform 260ms ease, filter 260ms ease, box-shadow 260ms ease;
+    border-radius: 12px;
+}
+.block-container [data-testid="stImage"] img:hover {
+    transform: translateY(-3px) scale(1.018);
+    filter: saturate(1.06);
+}
 
-[data-testid="stVerticalBlockBorderWrapper"]:hover {{
+/* Buttons and bordered project cards have clear interaction feedback. */
+.stButton > button {
+    position: relative;
+    overflow: hidden;
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+    animation: buttonReveal 640ms cubic-bezier(.2,.72,.2,1) 260ms both;
+}
+.stButton > button:hover {
     transform: translateY(-3px);
-    border-color: rgba(184, 138, 255, 0.62) !important;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
-}}
+    box-shadow: 0 10px 26px rgba(113, 54, 202, .24);
+}
+.stButton > button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.13) 48%, transparent 72%);
+    transform: translateX(-130%);
+    transition: transform 650ms ease;
+}
+.stButton > button:hover::after {
+    transform: translateX(130%);
+}
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: rgba(128, 111, 170, .27) !important;
+    background: linear-gradient(145deg, rgba(25, 25, 48, .92), rgba(14, 17, 34, .88));
+    border-radius: 18px !important;
+    transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-4px);
+    border-color: rgba(184, 138, 255, .68) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .22), 0 0 24px rgba(113, 54, 202, .10);
+}
 
-.stButton > button {{
-    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
-}}
-
-.stButton > button:hover {{
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(113, 54, 202, 0.2);
-}}
-
-[data-testid="stImage"] img {{
-    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
-}}
-
-[data-testid="stImage"] img:hover {{
-    transform: translateY(-3px) scale(1.015);
-    filter: saturate(1.04);
-}}
-
-.stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {{
-    letter-spacing: -0.025em;
-}}
-
-a {{
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}}
-
-:focus-visible {{
-    outline: 2px solid #B88AFF !important;
-    outline-offset: 3px !important;
-}}
-
-@media (prefers-reduced-motion: reduce) {{
-    *, *::before, *::after {{
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }}
-}}
+/* Keep the motion subtle and fully disable it for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+    .stApp::before,
+    .block-container,
+    .hero-badge,
+    .hero-title,
+    .hero-role,
+    .hero-description,
+    .block-container [data-testid="stImage"] img,
+    .stButton > button {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
 
 /* Project evidence gallery */
 [data-testid="stImage"] img {{
@@ -767,10 +821,10 @@ if st.session_state.active_view == "Home":
 
     hero_left, hero_right = st.columns([3, 1])
     with hero_left:
-        st.markdown('<div class="nebula-badge badge-purple">PORTFOLIO · AI / ML</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="welcome-title" style="text-align:left;font-size:2.65rem;">Hi, I’m {profile_name}.</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="section-header" style="font-size:1.35rem;">{headline}</div>', unsafe_allow_html=True)
-        st.markdown(f'<div class="welcome-subtitle" style="text-align:left;margin-left:0;">{intro}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="nebula-badge badge-purple hero-badge">PORTFOLIO · AI / ML</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="welcome-title hero-title" style="text-align:left;font-size:2.65rem;">Hi, I’m {profile_name}.</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="section-header hero-role" style="font-size:1.35rem;">{headline}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="welcome-subtitle hero-description" style="text-align:left;margin-left:0;">{intro}</div>', unsafe_allow_html=True)
         cta1, cta2, cta3 = st.columns([1.15, 1, 1])
         with cta1:
             if st.button("Explore my projects", type="primary", width="stretch"):

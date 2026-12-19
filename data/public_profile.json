@@ -4,7 +4,7 @@
     "status": "B.E. CSE (AIML) Student",
     "degree": "B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning)",
     "institution": "Kathir College of Engineering",
-    "introduction": "Niresh is a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at Kathir College of Engineering, Coimbatore. He is interested in AI engineering and machine learning.",
+    "introduction": "I am Niresh, a B.E. Computer Science and Engineering (Artificial Intelligence and Machine Learning) student at Kathir College of Engineering, Coimbatore. I enjoy turning practical problems into working software through Python, machine learning, NLP and full-stack development. My project work includes a multi-agent career guidance platform, document intelligence, scam-awareness systems, road-damage detection and automation tools.",
     "skills": [
       "Python",
       "C (basic)",
@@ -17,8 +17,12 @@
     ],
     "career_interests": [
       "AI Engineer",
-      "Machine Learning Engineer"
-    ]
+      "Machine Learning Engineer",
+      "NLP Engineer",
+      "Software Developer"
+    ],
+    "headline": "AI/ML Developer | Python, NLP & Software Engineering",
+    "hero_summary": "I am a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning. I build practical software and AI projects across career guidance, natural-language processing, computer vision, retrieval-augmented generation and automation."
   },
   "education": {
     "degree": "B.E. CSE (AIML)",
@@ -84,5 +88,218 @@
       "Bank account number",
       "Friends' phone numbers"
     ]
+  },
+  "skill_groups": [
+    {
+      "category": "Programming & Core Computer Science",
+      "description": "Programming languages and foundations used across coursework and projects.",
+      "items": [
+        "Python",
+        "Java",
+        "C (Basic)",
+        "Object-Oriented Programming"
+      ]
+    },
+    {
+      "category": "Artificial Intelligence & Data",
+      "description": "Machine-learning, language and knowledge-retrieval concepts explored in projects.",
+      "items": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Deep Learning for Vision",
+        "TF-IDF",
+        "RAG",
+        "OCR",
+        "Computer Vision"
+      ]
+    },
+    {
+      "category": "Frameworks, Platforms & Tools",
+      "description": "Application, data and development tools used in project work.",
+      "items": [
+        "Streamlit",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "MySQL",
+        "Supabase",
+        "Ollama",
+        "ChromaDB",
+        "Git",
+        "GitHub"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "SkillPath AI",
+      "featured": true,
+      "category": "Multi-Agent AI · Career Technology",
+      "status": "Deployed",
+      "tagline": "Personalized career guidance with adaptive, evidence-based learning roadmaps.",
+      "description": "A browser-based career guidance platform that compares a learner's current skills with a target role, identifies skill gaps, accounts for weekly study time and learning preferences, and builds a prerequisite-aware roadmap. Six deterministic specialist agents work through an orchestrator; assessments and learner progress can trigger roadmap updates. The optional AI Mentor uses a server-side Claude integration.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Multi-Agent Architecture",
+        "Claude API",
+        "Vercel"
+      ],
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/skillpath",
+        "Live Demo": "https://skillpath-mauve.vercel.app/#/profile"
+      }
+    },
+    {
+      "name": "Weather & News Briefing Agent",
+      "featured": true,
+      "category": "Automation · Data Integration",
+      "status": "Public repository",
+      "tagline": "Combines local weather, air-quality and news updates into a briefing workflow.",
+      "description": "A Python automation project that retrieves forecast and air-quality data from Open-Meteo, collects current news from publisher RSS feeds, summarizes and filters the content, and prepares an email briefing. The repository includes a GitHub Actions workflow for scheduled automation.",
+      "stack": [
+        "Python",
+        "Open-Meteo API",
+        "RSS Feeds",
+        "Email SMTP",
+        "GitHub Actions"
+      ],
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/weatheragent"
+      }
+    },
+    {
+      "name": "ScamShield",
+      "featured": true,
+      "category": "Trust & Safety · Hackathon Project",
+      "status": "Hackathon prototype · Round 1 runner-up",
+      "tagline": "A scam-awareness concept for assessing the trustworthiness of online opportunities.",
+      "description": "A hackathon prototype designed to inspect opportunity information and surface risk signals. The concept combines OCR-assisted text extraction with a Llama 3.2 model running through Ollama, and introduces Opportunity DNA and a Trust Integrity Score to explain suspicious or inconsistent signals.",
+      "stack": [
+        "Llama 3.2",
+        "Ollama",
+        "OCR",
+        "Trust Scoring",
+        "Python"
+      ],
+      "links": {}
+    },
+    {
+      "name": "RoadIQ — Road Damage Detection",
+      "featured": true,
+      "category": "Computer Vision · Smart Communities",
+      "status": "Hackathon prototype",
+      "tagline": "Detects road damage and helps prioritize repairs using severity and location.",
+      "description": "A road-monitoring concept focused on detecting potholes and cracks, classifying damage from low to critical severity, attaching GPS location and calculating a Road Priority Score to support maintenance planning.",
+      "stack": [
+        "Computer Vision",
+        "Object Detection",
+        "GPS",
+        "Severity Classification"
+      ],
+      "links": {}
+    },
+    {
+      "name": "IntelliPDF",
+      "featured": false,
+      "category": "NLP · Document Intelligence",
+      "status": "Academic project",
+      "tagline": "Makes study material easier to review through automated PDF summarization.",
+      "description": "A document-summarization project that extracts text from PDF files and creates concise study-focused summaries. The project explores NLP techniques and transformer-based summarization to reduce the time needed to review long learning materials.",
+      "stack": [
+        "Python",
+        "NLP",
+        "PDF Processing",
+        "Transformers"
+      ],
+      "links": {}
+    },
+    {
+      "name": "ATLAS — RAG Document Assistant",
+      "featured": false,
+      "category": "Generative AI · Retrieval-Augmented Generation",
+      "status": "Prototype / iterative development",
+      "tagline": "A document-aware assistant designed to answer questions using uploaded reference material.",
+      "description": "A retrieval-augmented chatbot concept with document ingestion and question answering over uploaded files. The development work explores local Ollama models, hosted Groq inference and Tavily live search for questions that need current information.",
+      "stack": [
+        "Python",
+        "Streamlit",
+        "RAG",
+        "Ollama",
+        "Groq",
+        "Tavily"
+      ],
+      "links": {}
+    },
+    {
+      "name": "SmartStudy",
+      "featured": false,
+      "category": "Learning Technology · Full Stack",
+      "status": "Academic software project",
+      "tagline": "A student learning workspace with revision, progress and readiness features.",
+      "description": "A study-support application concept that brings adaptive learning, weak-topic identification, revision planning, analytics, readiness tracking and focus support into one student workspace.",
+      "stack": [
+        "Java",
+        "MySQL",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Maven"
+      ],
+      "links": {}
+    }
+  ],
+  "experience": [
+    {
+      "role": "Java Programming Intern",
+      "organization": "InternPe",
+      "mode": "Online internship",
+      "summary": "Completed an online internship focused on Java programming and practical programming exercises.",
+      "highlights": [
+        "Worked on Java programming concepts and implementation practice.",
+        "Strengthened understanding of object-oriented programming fundamentals."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "The Joy of Computing using Python",
+      "provider": "NPTEL",
+      "category": "Programming · Python",
+      "score": "81% (reported)",
+      "grade": "Elite + Silver",
+      "details": "Reported component scores: 24.1/25 and 57/75."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Hackspora 2.0 — Round 1 Runner-up",
+      "organization": "Kathir College of Engineering (KAHE), Coimbatore",
+      "description": "Presented ScamShield, a scam-awareness and opportunity-trust assessment prototype.",
+      "result": "Runner-up in the first round."
+    },
+    {
+      "title": "Sensora 2.0 — Project Participation",
+      "organization": "VIT Vellore",
+      "description": "Participated with a Road Pothole Detection project concept focused on identifying road damage."
+    },
+    {
+      "title": "District Handball Competition — Second Prize",
+      "organization": "School-level sports",
+      "description": "Won second prize in a district handball match."
+    },
+    {
+      "title": "School Cricket Team",
+      "organization": "School extracurricular activity",
+      "description": "Participated as a member of the school cricket team."
+    }
+  ],
+  "links": {
+    "github": "https://github.com/NIRESH951",
+    "skillpath_demo": "https://skillpath-mauve.vercel.app/#/profile",
+    "skillpath_repository": "https://github.com/NIRESH951/skillpath",
+    "weatheragent_repository": "https://github.com/NIRESH951/weatheragent"
   }
 }

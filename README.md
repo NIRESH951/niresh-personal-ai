@@ -80,6 +80,7 @@ The design direction is an original, Nebula-inspired dark workspace (without reu
 | Education | Present school and semester results |
 | Projects | Present project details supported by records |
 | Certifications | Present verified certification details |
+| Family & Friends | Show the family and friend display details selected for the public portfolio |
 | Model Details | Explain architecture, dataset state, and measured evaluation |
 | Settings | Manage local preferences and conversation history |
 
@@ -136,7 +137,7 @@ assets/profile_avatar.webp
 ```
 
 - Create `dataset/local_profile.json` on your own computer using your own data.
-- The public portfolio portrait files belong in `assets/profile.webp` and `assets/profile_avatar.webp`.
+- The public portfolio portrait files belong in `assets/profile.webp` and `assets/profile_avatar.webp`. Commit these assets only after confirming you want the photograph publicly downloadable.
 - The public profile JSON contains only reviewed portfolio information; it excludes Aadhaar, bank details, personal phone numbers, and postal code.
 - Do not add private identifiers, bank details, or third-party phone numbers to public files.
 - The example file `dataset/local_profile.example.json` documents the supported structure with placeholder values only.

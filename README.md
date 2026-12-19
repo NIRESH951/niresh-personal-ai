@@ -1,16 +1,35 @@
-# NIRESH Personal AI
+# Niresh | AI & Software Portfolio
 
-A local personal-knowledge assistant and digital portfolio concept built around Python, Streamlit, and a custom TF-IDF retrieval model.
+A recruiter-facing portfolio built with Python and Streamlit, featuring verified academic and project work, a polished dark interface with restrained motion, and an optional local TF-IDF personal knowledge assistant.
 
 > **Project status:** The public repository contains the Streamlit application, model utilities, tests, public portfolio profile, optimized portrait assets, and project documentation. The private Q&A dataset, evaluation questions, and fitted model remain local. The Profile, Education, and Family & Friends pages read `data/public_profile.json` from the repository.
 
-## Overview
+## Portfolio overview
 
-NIRESH Personal AI is designed to answer questions from a structured, locally stored knowledge base about a person's profile, education, technical skills, projects, and certifications.
+This repository now serves as Niresh's public engineering portfolio. It is organized for recruiters and technical reviewers who want to understand the developer, inspect selected work, review practical experience, and find contact links.
+
+The Streamlit application includes these portfolio areas:
+
+- **Home:** professional introduction, portfolio metrics, featured projects, and navigation.
+- **About:** profile photograph, education summary, introduction, skills and career interests.
+- **Skills:** grouped programming, AI/ML, NLP and developer-tool skills.
+- **Projects:** project summaries, technology stacks, delivery status and available repository/demo links.
+- **Experience:** internship and practical experience.
+- **Education:** school results, semester GPA and reported CGPA.
+- **Certifications:** NPTEL certification and reported score.
+- **Achievements:** hackathon participation, award and extracurricular activities.
+- **Contact:** owner-provided professional contact information and GitHub links.
+- **AI Assistant / AI Lab:** optional local TF-IDF retrieval demonstration and architecture details.
+
+The portfolio content is maintained in `data/public_profile.json`. The profile portrait and sidebar avatar are in `assets/`. Updating the JSON changes the portfolio without retraining the retrieval model.
+
+## AI assistant overview
+
+The optional AI assistant answers questions from a structured, locally stored knowledge base about profile, education, technical skills, projects and certifications.
 
 The documented baseline uses Scikit-learn TF-IDF features to match a user's question against stored question examples and retrieve the associated answer. It is a **retrieval-based machine-learning application**, not a generative large language model. It does not use Qwen, a hosted LLM, or a paid inference API.
 
-The product experience is planned as a premium dark AI-chat interface with an original NIRESH identity, a recent-conversation sidebar, suggested prompts, a chat composer, and dedicated portfolio sections.
+The interface uses a midnight-navy and violet visual system, a persistent portfolio sidebar, animated section entry, restrained card hover transitions, a responsive layout, and reduced-motion support. The AI chat is a feature within the portfolio rather than the landing page.
 
 ## What this project is intended to demonstrate
 
@@ -71,7 +90,7 @@ The design direction is an original, Nebula-inspired dark workspace (without reu
 - Visible retrieval status and source information where available.
 - Privacy-aware defaults for personal information.
 
-## Planned application sections
+## Application sections
 
 | Section | Purpose |
 |---|---|
@@ -84,7 +103,7 @@ The design direction is an original, Nebula-inspired dark workspace (without reu
 | Model Details | Explain architecture, dataset state, and measured evaluation |
 | Settings | Manage local preferences and conversation history |
 
-Only mark a section as complete after its code and behaviour have been implemented and tested.
+The listed sections are wired into the current Streamlit navigation. Validate them in the browser after pulling the latest changes.
 
 ## Baseline development commands
 
@@ -179,13 +198,11 @@ Use the repository's `.gitignore` rules and inspect `git status` and the staged 
 
 ## Roadmap
 
-- [ ] Add and review the application source files in the repository.
-- [ ] Implement deterministic assistant-identity handling separately from profile retrieval.
-- [ ] Add and maintain tests for identity, profile, education, project, and unknown questions.
-- [ ] Measure retrieval precision, recall, and abstention behaviour on held-out examples.
-- [ ] Implement the interface described in [UI_UX_DESIGN.md](./UI_UX_DESIGN.md).
-- [ ] Capture screenshots of the actual tested interface.
-- [ ] Review privacy and security before any public deployment.
+- [ ] Add verified project screenshots and a short demonstration video.
+- [ ] Add a reviewed resume PDF link if desired.
+- [ ] Add a LinkedIn profile link after the owner supplies the correct URL.
+- [ ] Continue testing retrieval accuracy with unseen questions.
+- [ ] Review public contact details and third-party display information periodically.
 
 Update this roadmap only when the relevant work has actually been completed and verified.
 

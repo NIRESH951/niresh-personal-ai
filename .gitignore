@@ -43,5 +43,5 @@ Thumbs.db
 dataset/eval_questions.jsonl
 models/evaluation_report.json
 
-# Private local profile and personal portrait (never commit)
+# Optional machine-local private profile notes (not used by the public profile UI)
 dataset/local_profile.json

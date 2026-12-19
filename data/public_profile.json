@@ -40,7 +40,9 @@
   },
   "contact": {
     "email": "nireshb19@gmail.com",
-    "location": "Pethanaickenpalayam, Salem District, Tamil Nadu"
+    "location": "Pethanaickenpalayam, Salem District, Tamil Nadu",
+    "phone": "6385422494",
+    "postal_code": "636109"
   },
   "family": [
     {
@@ -66,15 +68,15 @@
       "Name",
       "Education",
       "Public email",
+      "Personal mobile number (owner-provided for public contact)",
       "General location",
+      "Postal code",
       "Family display names",
       "Friend display names and city where provided"
     ],
     "omitted": [
       "Aadhaar number",
       "Bank account number",
-      "Personal mobile numbers",
-      "Postal code",
       "Friends' phone numbers"
     ]
   }

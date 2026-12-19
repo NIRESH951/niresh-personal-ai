@@ -123,6 +123,14 @@ def inject_theme_css(compact_mode: bool = False) -> None:
     color: var(--text-main);
 }}
 
+[data-testid="stSidebar"] [data-testid="stImage"] img {{
+    border-radius: 50%;
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border: 2px solid rgba(184, 138, 255, 0.75);
+}}
+
 .block-container {{
     padding-top: {padding_top};
     padding-bottom: 2.5rem;

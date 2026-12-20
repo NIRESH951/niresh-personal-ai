@@ -220,10 +220,10 @@
       }
     },
     {
-      "name": "ScamShield",
+      "name": "ScamShield — TrustFence",
       "featured": false,
       "category": "Trust & Safety · Hackathon Project",
-      "status": "Hackathon prototype · Round 1 runner-up",
+      "status": "Hackathon prototype · Public repository linked",
       "tagline": "A scam-awareness concept for assessing the trustworthiness of online opportunities.",
       "description": "A hackathon prototype designed to inspect opportunity information and surface risk signals. The concept combines OCR-assisted text extraction with a Llama 3.2 model running through Ollama, and introduces Opportunity DNA and a Trust Integrity Score to explain suspicious or inconsistent signals.",
       "stack": [
@@ -233,7 +233,9 @@
         "Trust Scoring",
         "Python"
       ],
-      "links": {},
+      "links": {
+        "GitHub Repository": "https://github.com/NIRESH951/ScamShield-TrustFence"
+      },
       "case_study": {
         "problem": "People evaluating online internships, jobs and other opportunities may struggle to spot inconsistent details or suspicious signals.",
         "approach": "A hackathon prototype concept that extracts opportunity information using OCR, inspects it with a locally run Llama 3.2 model, and communicates signals through Opportunity DNA and a Trust Integrity Score.",
@@ -248,9 +250,9 @@
           "Helped shape the Opportunity DNA and Trust Integrity Score ideas for explaining risk signals.",
           "Presented the project at KAHE Hackspora 2.0; the team achieved runner-up in Round 1."
         ],
-        "verification": "Hackathon outcome is recorded in the portfolio. A public source repository, reproducible demo or measured detection result has not been supplied, so this remains labelled as a prototype.",
+        "verification": "The public GitHub repository has been created and linked. Its source files still need to be pushed; this portfolio link currently points to the repository landing page.",
         "screenshots": [],
-        "public_evidence": "KAHE Hackspora 2.0 — Round 1 runner-up."
+        "public_evidence": "KAHE Hackspora 2.0 — Round 1 runner-up. GitHub repository: https://github.com/NIRESH951/ScamShield-TrustFence"
       }
     },
     {
